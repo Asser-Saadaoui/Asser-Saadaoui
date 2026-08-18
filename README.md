@@ -83,23 +83,3 @@ Stratified K-Fold to handle class imbalance
 
 ---
 
-### STATUS
-
-<div align="center">
-
-<img src="https://github-readme-stats.vercel.app/api?username=Asser-Saadaoui&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=ffffff&icon_color=888888&text_color=cccccc" alt="stats" />
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Asser-Saadaoui&layout=compact&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=ffffff&text_color=cccccc" alt="langs" />
-
-<img src="https://streak-stats.demolab.com/?user=Asser-Saadaoui&theme=tokyonight&hide_border=true&background=0D1117&stroke=0D1117&ring=888888&fire=cccccc&currStreakLabel=cccccc" alt="streak" />
-
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=Asser-Saadaoui&theme=tokyo-night&hide_border=true&bg_color=0D1117&color=888888&line=cccccc&point=ffffff" alt="activity" />
-
-</div>
-
-<br>
-
-<div align="center">
-
-`asser.saadaoui@ensi-uma.tn`
-
-</div>
