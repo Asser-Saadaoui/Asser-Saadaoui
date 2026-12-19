@@ -186,12 +186,6 @@ INTRO = "Trafalgar, tech aficionado, CS engineer to be, cuz why not?"
 def header_law(k):
     W, H = 1000, 333
     b = f'<image href="data:image/jpeg;base64,{PHOTO_B64}" x="0" y="0" width="{W}" height="{H}" preserveAspectRatio="xMidYMid slice"/>'
-    # ROOM rising over Law
-    b += f'<clipPath id="{k}hd"><rect width="{W}" height="{H}"/></clipPath><g clip-path="url(#{k}hd)">'
-    b += (f'<circle cx="700" cy="{H+20}" r="300" fill="{ROOMB}" fill-opacity=".11" stroke="{ROOMB}" stroke-width="3" stroke-dasharray="12 8">'
-          f'<animate attributeName="r" values="300;300;0;300" keyTimes="0;.75;.8;1" dur="6s" repeatCount="indefinite"/>'
-          f'<animate attributeName="opacity" values="1;1;0;1" keyTimes="0;.75;.8;1" dur="6s" repeatCount="indefinite"/></circle>'
-          f'<circle cx="700" cy="{H+20}" r="250" fill="none" stroke="{ROOMB}" stroke-width="1.2" opacity=".6"/></g>')
     b += f'<text x="42" y="{H-150}" font-family="{MONO}" font-size="12" letter-spacing="3" fill="{INK}">THE SURGEON OF DEATH</text>'
     b += ecg(40, H - 122, 220, INK, amp=.6, sw=2)
     b += (f'<g><rect x="40" y="{H-92}" width="200" height="56" fill="{INK}" stroke="{LYEL}" stroke-width="2.5"/>'
@@ -504,7 +498,7 @@ def nav(i, fill, fg, stroke):
 
 
 # ---------- write ----------
-ASSETS = [("header", header_law, header_spider, "Header: Trafalgar Law manga panel under a ROOM dome, switching with a Spider-Man web over a city at night."),
+ASSETS = [("header", header_law, header_spider, "Header: Trafalgar Law manga panel, switching with a Spider-Man web over a city at night."),
           ("intro", intro_law, intro_spider, "Asser Saadaoui. " + INTRO),
           ("record", record_law, record_spider, "Crew: OSSEC chairman, CPS treasurer, IEEE expert member, team supernova. Honours: Go Data Science 5.0 2nd of 350, ORBYX ML Challenge 2.0 3rd, TSYP 14 Track 2 3rd."),
           ("kit", kit_law, kit_spider, "Tools: Python, PyTorch, Hugging Face, scikit-learn, pandas, NumPy, C/C++, JavaScript, React, Node.js, Flask, Linux."),
