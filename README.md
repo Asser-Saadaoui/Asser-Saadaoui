@@ -1,19 +1,23 @@
-<img src="./366550857195665645.jpg" alt="header" width="100%">
+<img src="assets/header.svg" alt="Trafalgar Law manga panel, switching every few seconds with a Spider-Man web over a city at night." width="100%">
 
-<img src="assets/intro.svg" alt="Asser Saadaoui. CS engineering student at ENSI working on ML, LLM systems and cybersecurity. Chairman of OSSEC, team supernova." width="100%">
+<img src="assets/intro.svg" alt="Asser Saadaoui. Trafalgar, tech aficionado, Barça fan, anime &amp; series nerd, CS engineer to be, cuz why not?" width="100%">
 
 <p align="center"><img src="assets/kit.svg" alt="Tools: Python, PyTorch, Hugging Face, scikit-learn, pandas, NumPy, C/C++, JavaScript, React, Node.js, Flask, Linux." width="740"></p>
 
 <p align="center"><img src="assets/sign.svg" alt="Missions log" width="385"></p>
 
-<p align="center"><a href="https://github.com/Asser-Saadaoui/GROUND-TRUTH-UNDER-ATTACK-"><img src="assets/card-0.svg" alt="HawkEye: four-layer defence against forged readings in weather sensors." width="365"></a> <a href="https://github.com/Asser-Saadaoui/ORBYX-ML-Challenge-3rd-Place-Solution"><img src="assets/card-1.svg" alt="CVE Triage: labels security advisories with DistilBERT and TF-IDF." width="365"></a></p>
+<p align="center"><a href="https://github.com/Asser-Saadaoui/GROUND-TRUTH-UNDER-ATTACK-"><img src="assets/card-0.svg" alt="HawkEye: four-layer defence against forged readings in weather sensors. TSYP 14, 3rd." width="365"></a> <a href="https://github.com/Asser-Saadaoui/Go-Data-Science-2nd-Place-Solution"><img src="assets/card-1.svg" alt="ESG Classifier: sorts corporate text into E, S and G with a stacked ensemble. Go Data Science 5.0, 2nd of 350." width="365"></a></p>
 
-<p align="center"><a href="https://github.com/Asser-Saadaoui/Go-Data-Science-2nd-Place-Solution"><img src="assets/card-2.svg" alt="ESG Classifier: sorts corporate text into E, S and G with a stacked ensemble." width="365"></a> <a href="https://github.com/Asser-Saadaoui/Projet-C--Arena-de-D-fis-Algorithmiques"><img src="assets/card-3.svg" alt="Algo Arena: competitive programming platform in C." width="365"></a></p>
+<p align="center"><a href="https://github.com/Asser-Saadaoui/ORBYX-ML-Challenge-3rd-Place-Solution"><img src="assets/card-2.svg" alt="CVE Triage: labels security advisories with DistilBERT and TF-IDF. ORBYX ML 2.0, 3rd." width="365"></a> <a href="https://github.com/Asser-Saadaoui/ossec-website"><img src="assets/card-3.svg" alt="OSSEC: website of the open source club at ENSI." width="365"></a></p>
+
+<p align="center"><a href="https://github.com/Asser-Saadaoui/Tunihack-website"><img src="assets/card-4.svg" alt="TuniHack: website of the hackathon run by OSSEC." width="365"></a></p>
 
 <p align="center"><strong>Go Data Science 5.0</strong> · 2nd / 350 &nbsp; / &nbsp; <strong>ORBYX ML Challenge 2.0</strong> · 3rd &nbsp; / &nbsp; <strong>TSYP 14</strong> · 3rd</p>
 
-<p align="center"><a href="https://github.com/Asser-Saadaoui?tab=repositories"><img src="assets/nav-0.svg" alt="Repos" width="115"></a> <a href="https://github.com/Asser-Saadaoui/ossec-website"><img src="assets/nav-1.svg" alt="OSSEC" width="115"></a> <a href="https://github.com/Asser-Saadaoui/Write-ups_capture_the_cup"><img src="assets/nav-2.svg" alt="Write-ups" width="115"></a></p>
+<p align="center"><a href="https://github.com/Asser-Saadaoui?tab=repositories"><img src="assets/nav-0.svg" alt="Repos" width="115"></a> <a href="https://github.com/Asser-Saadaoui/Write-ups_capture_the_cup"><img src="assets/nav-1.svg" alt="Write-ups" width="115"></a></p>
 
 <p align="center"><a href="https://github.com/Asser-Saadaoui"><img src="https://komarev.com/ghpvc/?username=Asser-Saadaoui&amp;style=flat-square&amp;color=d7263d&amp;label=PROFILE+VIEWS" alt="Profile views"></a> &nbsp; <a href="https://github.com/Asser-Saadaoui?tab=followers"><img src="https://img.shields.io/github/followers/Asser-Saadaoui?style=flat-square&amp;label=FOLLOWERS&amp;color=d7263d&amp;labelColor=0b0b0d" alt="GitHub followers"></a></p>
 
-<img src="https://raw.githubusercontent.com/Asser-Saadaoui/Asser-Saadaoui/output/snake.svg" alt="contribution snake" width="100%">
+<hr>
+
+<p align="center"><a href="README.md">Switching</a> &nbsp;·&nbsp; <a href="editions/law/README.md">Law edition</a> &nbsp;·&nbsp; <a href="editions/spider-man/README.md">Spider-Man edition</a></p>
