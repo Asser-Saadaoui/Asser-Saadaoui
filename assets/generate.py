@@ -309,9 +309,9 @@ def record_law(k):
     b = ""
     for x0, title in ((4, "HEART CREW"), (506, "BOUNTY BOARD")):
         b += f'<rect x="{x0}" y="4" width="490" height="{H-8}" fill="{PAPER}" stroke="{INK}" stroke-width="4"/>'
+        b += f'<rect x="{x0+2}" y="6" width="486" height="{H-12}" fill="url(#spots)" opacity=".6"/>'
         b += f'<rect x="{x0}" y="4" width="270" height="46" fill="{INK}"/><rect x="{x0}" y="4" width="270" height="46" fill="url(#crosses)"/>'
         b += f'<text x="{x0+18}" y="37" font-family="{TITLE}" font-size="24" font-weight="900" fill="{LYEL}" letter-spacing="2">{title}</text>'
-    b += f'<rect x="4" y="50" width="490" height="{H-54}" fill="url(#spots)" opacity=".6"/>'
     b += crew_rows(lambda y: heart(40, y - 6, 7, LYEL, beat=False))
     for i, (rank, event, note) in enumerate(HONOURS):
         x, y, w, h = 522 + i * 156, 62, 144, 212
