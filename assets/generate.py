@@ -510,12 +510,12 @@ for i in range(len(NAVS)):
 
 # One image for the switching README: every piece shares a single animation clock,
 # so Law and Spider-Man always flip together (separate <img>s drift apart).
-LAYOUT = [("header", 0, 0, 1), ("intro", 0, 349, 1), ("record", 0, 615, 1), ("kit", 0, 921, 1),
-          ("sign", 276, 1285, .7),
-          ("card-0", 0, 1354, .86), ("card-1", 510, 1354, .86),
-          ("card-2", 0, 1499, .86), ("card-3", 510, 1499, .86),
-          ("card-4", 255, 1644, .86)]
-PROFILE_H = 1644 + round(150 * .86)
+LAYOUT = [("header", 0, 0, 1), ("intro", 0, 369, 1), ("record", 0, 655, 1), ("kit", 0, 981, 1),
+          ("sign", 276, 1365, .7),
+          ("card-0", 0, 1446, .86), ("card-1", 510, 1446, .86),
+          ("card-2", 0, 1595, .86), ("card-3", 510, 1595, .86),
+          ("card-4", 255, 1744, .86)]
+PROFILE_H = 1744 + round(150 * .86)
 PROFILE_ALT = ("Asser Saadaoui. " + INTRO + " Crew: OSSEC chairman, CPS treasurer, IEEE expert member, team supernova. "
                "Honours: Go Data Science 5.0 2nd of 350, ORBYX ML Challenge 2.0 3rd, TSYP 14 Track 2 3rd. "
                "Projects: HawkEye, ESG Classifier, CVE Triage, OSSEC, TuniHack. Switches between a Trafalgar Law and a Spider-Man theme.")
