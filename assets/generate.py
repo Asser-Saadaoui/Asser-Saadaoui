@@ -1,6 +1,6 @@
 """Profile assets: Law and Spider-Man themes, plus a version that switches between them.
 
-usage: python3 generate.py <assets_dir> <header_photo.jpg>
+usage: python3 generate.py assets "trafalgar law header.jpg"
 writes <assets>/law/*.svg, <assets>/spider/*.svg and <assets>/*.svg (switching)
 """
 import base64, math, os, sys
@@ -106,11 +106,12 @@ PHOTO_B64 = base64.b64encode(open(PHOTO, "rb").read()).decode()
 
 
 def header(t, k):
-    W, H = 1000, 272
+    W, H = 1000, 333
     if t["motif"] == "room":
         b = (f'<image href="data:image/jpeg;base64,{PHOTO_B64}" x="0" y="0" width="{W}" height="{H}" preserveAspectRatio="xMidYMid slice"/>'
-             f'<g><rect x="{W-178}" y="{H-58}" width="160" height="42" fill="{INK}" stroke="{GOLD}" stroke-width="2"/>'
-             f'<text x="{W-98}" y="{H-29}" text-anchor="middle" font-family="{TITLE}" font-size="24" font-weight="900" fill="{GOLD}" letter-spacing="4">ROOM.</text></g>')
+             f'<g><rect x="40" y="{H-92}" width="200" height="56" fill="{INK}" stroke="{GOLD}" stroke-width="2.5"/>'
+             f'<text x="140" y="{H-53}" text-anchor="middle" font-family="{TITLE}" font-size="32" font-weight="900" fill="{GOLD}" letter-spacing="5">ROOM.</text></g>'
+             f'<text x="42" y="{H-108}" font-family="{MONO}" font-size="12" letter-spacing="3" fill="{INK}">OPERATION · ENSI</text>')
     else:
         b = f'<rect width="{W}" height="{H}" fill="{RED}"/><rect width="{W}" height="{H}" fill="url(#dots)"/>'
         b += web(0, 0, 320, spokes=8, rings=7, a0=0, a1=90, color=INK, sw=1.5, op=.5)
@@ -173,8 +174,55 @@ def intro(t, k):
         b += f'<text x="624" y="{60+i*28}" font-family="{BODY}" font-size="18" fill="{INK}">{l}</text>'
     b += f'<text x="624" y="{60+3*28+2}" font-family="{TITLE}" font-size="24" font-weight="900" fill="{t["acc"] if t["motif"]=="web" else RED}" letter-spacing="1">CUZ WHY NOT?</text>'
     b += (f'<text x="{W-30}" y="{H-22}" text-anchor="end" font-family="{MONO}" font-size="12" '
-          f'fill="{INK if t["motif"]=="room" else PAPER}">OSSEC chairman · team supernova</text>')
+          f'fill="{INK if t["motif"]=="room" else PAPER}">OSSEC · CPS · IEEE · team supernova</text>')
     b += f'<rect x="2" y="2" width="{W-4}" height="{H-4}" fill="none" stroke="{INK}" stroke-width="4"/>'
+    return W, H, b
+
+
+CREW = [("CHAIRMAN", "OSSEC · open source club"),
+        ("TREASURER", "CPS"),
+        ("EXPERT MEMBER", "IEEE"),
+        ("COMPETITOR", "team supernova")]
+HONOURS = [("2ND", "Go Data Science 5.0", "2nd / 350"),
+           ("3RD", "ORBYX ML 2.0", "CVE triage"),
+           ("3RD", "TSYP 14 · Track 2", "HawkEye")]
+
+
+def record(t, k):
+    W, H = 1000, 290
+    room_t = t["motif"] == "room"
+    b = ""
+    for x0, title in ((4, "CREW" if room_t else "TEAM-UPS"), (506, "HONOURS" if room_t else "HEADLINES")):
+        b += f'<rect x="{x0}" y="4" width="490" height="{H-8}" fill="{PAPER}" stroke="{INK}" stroke-width="4"/>'
+        b += f'<rect x="{x0}" y="4" width="200" height="46" fill="{t["panel"]}"/>'
+        b += f'<text x="{x0+18}" y="37" font-family="{TITLE}" font-size="24" font-weight="900" fill="{PAPER}" letter-spacing="2">{title}</text>'
+    b += f'<rect x="{W-140}" y="4" width="136" height="{H-8}" fill="url(#dots)" opacity=".5"/>'
+    for i, (role, org) in enumerate(CREW):
+        y = 98 + i * 52
+        if room_t:
+            b += f'<polygon points="{hexagon(40, y-7, 11)}" fill="{GOLD}" stroke="{INK}" stroke-width="2"/>'
+        else:
+            b += spider(40, y - 9, .8, color=RED)
+        b += f'<text x="64" y="{y}" font-family="{TITLE}" font-size="19" font-weight="900" fill="{INK}" letter-spacing="1">{role}</text>'
+        b += f'<text x="268" y="{y-1}" font-family="{BODY}" font-size="14.5" fill="{INK}">{esc(org)}</text>'
+        if i < len(CREW) - 1:
+            b += f'<line x1="30" y1="{y+20}" x2="470" y2="{y+20}" stroke="{INK}" stroke-width="1" opacity=".25"/>'
+    for i, (rank, event, note) in enumerate(HONOURS):
+        cx, cy, r = 591 + i * 160, 138, 50
+        ring = GOLD if room_t else RED
+        b += f'<clipPath id="{k}m{i}"><circle cx="{cx}" cy="{cy}" r="{r}"/></clipPath>'
+        b += f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{t["ink"]}"/>'
+        b += f'<g clip-path="url(#{k}m{i})">'
+        b += (web(cx, cy, r, spokes=8, rings=4, color=PAPER, sw=1, op=.35) if not room_t
+              else f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="url(#wdots)"/>')
+        b += (f'<rect x="{cx-r-30}" y="{cy-r}" width="24" height="{2*r}" fill="{PAPER}" opacity=".35" transform="skewX(-20)">'
+              f'<animate attributeName="x" values="{cx-r-60};{cx+r+40};{cx+r+40}" keyTimes="0;.3;1" dur="4s" begin="{i*.5}s" repeatCount="indefinite"/></rect></g>')
+        b += f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{ring}" stroke-width="5"/>'
+        b += (f'<circle cx="{cx}" cy="{cy}" r="{r+9}" fill="none" stroke="{INK}" stroke-width="1.5" stroke-dasharray="4 5">'
+              f'<animateTransform attributeName="transform" type="rotate" from="0 {cx} {cy}" to="360 {cx} {cy}" dur="18s" repeatCount="indefinite"/></circle>')
+        b += f'<text x="{cx}" y="{cy+12}" text-anchor="middle" font-family="{TITLE}" font-size="34" font-weight="900" fill="{ring if room_t else PAPER}">{rank}</text>'
+        b += f'<text x="{cx}" y="{cy+r+40}" text-anchor="middle" font-family="{BODY}" font-size="14" font-weight="700" fill="{INK}">{esc(event)}</text>'
+        b += f'<text x="{cx}" y="{cy+r+60}" text-anchor="middle" font-family="{MONO}" font-size="12" fill="{t["tag"]}">{esc(note)}</text>'
     return W, H, b
 
 
@@ -265,6 +313,7 @@ def nav(t, k, i):
 
 ASSETS = [("header", header, "Header: Trafalgar Law manga panel, switching with a Spider-Man web over a city at night."),
           ("intro", intro, "Asser Saadaoui. " + INTRO),
+          ("record", record, "Crew: OSSEC chairman, CPS treasurer, IEEE expert member, team supernova. Honours: Go Data Science 5.0 2nd of 350, ORBYX ML Challenge 2.0 3rd, TSYP 14 Track 2 3rd."),
           ("kit", kit, "Tools: Python, PyTorch, Hugging Face, scikit-learn, pandas, NumPy, C/C++, JavaScript, React, Node.js, Flask, Linux."),
           ("sign", sign, "Missions log")]
 

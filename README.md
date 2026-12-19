@@ -2,6 +2,8 @@
 
 <img src="assets/intro.svg" alt="Asser Saadaoui. Trafalgar, tech aficionado, Barça fan, anime &amp; series nerd, CS engineer to be, cuz why not?" width="100%">
 
+<img src="assets/record.svg" alt="Crew: OSSEC chairman, CPS treasurer, IEEE expert member, team supernova. Honours: Go Data Science 5.0 2nd of 350, ORBYX ML Challenge 2.0 3rd, TSYP 14 Track 2 3rd." width="100%">
+
 <p align="center"><img src="assets/kit.svg" alt="Tools: Python, PyTorch, Hugging Face, scikit-learn, pandas, NumPy, C/C++, JavaScript, React, Node.js, Flask, Linux." width="740"></p>
 
 <p align="center"><img src="assets/sign.svg" alt="Missions log" width="385"></p>
@@ -11,8 +13,6 @@
 <p align="center"><a href="https://github.com/Asser-Saadaoui/ORBYX-ML-Challenge-3rd-Place-Solution"><img src="assets/card-2.svg" alt="CVE Triage: labels security advisories with DistilBERT and TF-IDF. ORBYX ML 2.0, 3rd." width="365"></a> <a href="https://github.com/Asser-Saadaoui/ossec-website"><img src="assets/card-3.svg" alt="OSSEC: website of the open source club at ENSI." width="365"></a></p>
 
 <p align="center"><a href="https://github.com/Asser-Saadaoui/Tunihack-website"><img src="assets/card-4.svg" alt="TuniHack: website of the hackathon run by OSSEC." width="365"></a></p>
-
-<p align="center"><strong>Go Data Science 5.0</strong> · 2nd / 350 &nbsp; / &nbsp; <strong>ORBYX ML Challenge 2.0</strong> · 3rd &nbsp; / &nbsp; <strong>TSYP 14</strong> · 3rd</p>
 
 <p align="center"><a href="https://github.com/Asser-Saadaoui?tab=repositories"><img src="assets/nav-0.svg" alt="Repos" width="115"></a> <a href="https://github.com/Asser-Saadaoui/Write-ups_capture_the_cup"><img src="assets/nav-1.svg" alt="Write-ups" width="115"></a></p>
 
