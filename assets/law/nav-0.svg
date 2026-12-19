@@ -3,4 +3,4 @@
     <circle cx="3.5" cy="3.5" r="1.4" fill="#0b0b0d" opacity=".28"/></pattern>
   <pattern id="wdots" width="7" height="7" patternUnits="userSpaceOnUse">
     <circle cx="3.5" cy="3.5" r="1.2" fill="#f4f1ea" opacity=".18"/></pattern>
-</defs><path d="M10,4 H146 L140,42 H4 Z" fill="#0b0b0d" stroke="#e3b341" stroke-width="3"/><text x="75.0" y="31" text-anchor="middle" font-family="Bangers, Impact, 'Arial Black', 'Helvetica Neue', sans-serif" font-size="20" font-weight="900" fill="#e3b341" letter-spacing="2">REPOS</text></svg>
+</defs><path d="M10,4 H146 L140,42 H4 Z" fill="#0b0b0d" stroke="#f5c518" stroke-width="3"/><text x="75.0" y="31" text-anchor="middle" font-family="Bangers, Impact, 'Arial Black', 'Helvetica Neue', sans-serif" font-size="20" font-weight="900" fill="#f5c518" letter-spacing="2">REPOS</text></svg>
