@@ -1,7 +1,7 @@
 """Profile assets: Law and Spider-Man themes, plus a version that switches between them.
 
 usage: python3 generate.py assets "trafalgar law header.jpg"
-writes <assets>/law/*.svg, <assets>/spider/*.svg and <assets>/*.svg (switching)
+writes <assets>/law/*.svg and <assets>/spider/*.svg (editions) and <assets>/profile.svg (switching, one image)
 """
 import base64, math, os, sys
 
@@ -508,13 +508,31 @@ for i in range(len(CARDS)):
 for i in range(len(NAVS)):
     ASSETS.append((f"nav-{i}", lambda k, i=i: nav(i, INK, LYEL, LYEL), lambda k, i=i: nav(i, RED, PAPER, NAVY), NAVS[i][0].title()))
 
+# One image for the switching README: every piece shares a single animation clock,
+# so Law and Spider-Man always flip together (separate <img>s drift apart).
+LAYOUT = [("header", 0, 0, 1), ("intro", 0, 349, 1), ("record", 0, 615, 1), ("kit", 0, 921, 1),
+          ("sign", 276, 1285, .7),
+          ("card-0", 0, 1354, .86), ("card-1", 510, 1354, .86),
+          ("card-2", 0, 1499, .86), ("card-3", 510, 1499, .86),
+          ("card-4", 255, 1644, .86)]
+PROFILE_H = 1644 + round(150 * .86)
+PROFILE_ALT = ("Asser Saadaoui. " + INTRO + " Crew: OSSEC chairman, CPS treasurer, IEEE expert member, team supernova. "
+               "Honours: Go Data Science 5.0 2nd of 350, ORBYX ML Challenge 2.0 3rd, TSYP 14 Track 2 3rd. "
+               "Projects: HawkEye, ESG Classifier, CVE Triage, OSSEC, TuniHack. Switches between a Trafalgar Law and a Spider-Man theme.")
+
 for d in ("law", "spider"):
     os.makedirs(f"{OUT}/{d}", exist_ok=True)
+pieces = {}
 for name, law_fn, spider_fn, label in ASSETS:
     law, spi = law_fn("law"), spider_fn("spider")
     W, H = law[0], law[1]
     label = law[3] if len(law) == 4 else label
     open(f"{OUT}/law/{name}.svg", "w").write(doc(W, H, law[2], label))
     open(f"{OUT}/spider/{name}.svg", "w").write(doc(W, H, spi[2], label))
-    open(f"{OUT}/{name}.svg", "w").write(doc(W, H, switching(law[2], spi[2]), label))
+    pieces[name] = (law[2], spi[2], W, H)
+
+# nested <svg> clips each piece to its own box (the banner's speed lines would leak otherwise)
+place = lambda idx: "".join(f'<svg x="{x}" y="{y}" width="{pieces[n][2]*sc:g}" height="{pieces[n][3]*sc:g}" '
+                            f'viewBox="0 0 {pieces[n][2]} {pieces[n][3]}">{pieces[n][idx]}</svg>' for n, x, y, sc in LAYOUT)
+open(f"{OUT}/profile.svg", "w").write(doc(1000, PROFILE_H, switching(place(0), place(1)), PROFILE_ALT))
 print("ok")

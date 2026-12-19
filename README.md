@@ -1,20 +1,8 @@
-<img src="assets/header.svg?v=6" alt="Trafalgar Law manga panel, switching every few seconds with a Spider-Man web over a city at night." width="100%">
+<img src="assets/profile.svg" alt="Asser Saadaoui. Trafalgar, tech aficionado, CS engineer to be, cuz why not? Crew: OSSEC chairman, CPS treasurer, IEEE expert member, team supernova. Honours: Go Data Science 5.0 2nd of 350, ORBYX ML Challenge 2.0 3rd, TSYP 14 Track 2 3rd." width="100%">
 
-<img src="assets/intro.svg?v=6" alt="Asser Saadaoui. Trafalgar, tech aficionado, CS engineer to be, cuz why not?" width="100%">
+<p align="center"><a href="https://github.com/Asser-Saadaoui/GROUND-TRUTH-UNDER-ATTACK-"><img src="https://img.shields.io/badge/HawkEye-TSYP%2014%20%C2%B7%203rd-f4f1ea?style=for-the-badge&labelColor=0b0b0d" alt="HawkEye: TSYP 14 · 3rd"></a> <a href="https://github.com/Asser-Saadaoui/Go-Data-Science-2nd-Place-Solution"><img src="https://img.shields.io/badge/ESG%20Classifier-GDS%205.0%20%C2%B7%202nd-f4f1ea?style=for-the-badge&labelColor=0b0b0d" alt="ESG Classifier: GDS 5.0 · 2nd"></a> <a href="https://github.com/Asser-Saadaoui/ORBYX-ML-Challenge-3rd-Place-Solution"><img src="https://img.shields.io/badge/CVE%20Triage-ORBYX%202.0%20%C2%B7%203rd-f4f1ea?style=for-the-badge&labelColor=0b0b0d" alt="CVE Triage: ORBYX 2.0 · 3rd"></a> <a href="https://github.com/Asser-Saadaoui/ossec-website"><img src="https://img.shields.io/badge/OSSEC-club%20site-f4f1ea?style=for-the-badge&labelColor=0b0b0d" alt="OSSEC: club site"></a> <a href="https://github.com/Asser-Saadaoui/Tunihack-website"><img src="https://img.shields.io/badge/TuniHack-hackathon%20site-f4f1ea?style=for-the-badge&labelColor=0b0b0d" alt="TuniHack: hackathon site"></a></p>
 
-<img src="assets/record.svg?v=6" alt="Crew: OSSEC chairman, CPS treasurer, IEEE expert member, team supernova. Honours: Go Data Science 5.0 2nd of 350, ORBYX ML Challenge 2.0 3rd, TSYP 14 Track 2 3rd." width="100%">
-
-<p align="center"><img src="assets/kit.svg?v=6" alt="Tools: Python, PyTorch, Hugging Face, scikit-learn, pandas, NumPy, C/C++, JavaScript, React, Node.js, Flask, Linux." width="740"></p>
-
-<p align="center"><img src="assets/sign.svg?v=6" alt="Missions log" width="385"></p>
-
-<p align="center"><a href="https://github.com/Asser-Saadaoui/GROUND-TRUTH-UNDER-ATTACK-"><img src="assets/card-0.svg?v=6" alt="HawkEye: four-layer defence against forged readings in weather sensors. TSYP 14, 3rd." width="365"></a> <a href="https://github.com/Asser-Saadaoui/Go-Data-Science-2nd-Place-Solution"><img src="assets/card-1.svg?v=6" alt="ESG Classifier: sorts corporate text into E, S and G with a stacked ensemble. Go Data Science 5.0, 2nd of 350." width="365"></a></p>
-
-<p align="center"><a href="https://github.com/Asser-Saadaoui/ORBYX-ML-Challenge-3rd-Place-Solution"><img src="assets/card-2.svg?v=6" alt="CVE Triage: labels security advisories with DistilBERT and TF-IDF. ORBYX ML 2.0, 3rd." width="365"></a> <a href="https://github.com/Asser-Saadaoui/ossec-website"><img src="assets/card-3.svg?v=6" alt="OSSEC: website of the open source club at ENSI." width="365"></a></p>
-
-<p align="center"><a href="https://github.com/Asser-Saadaoui/Tunihack-website"><img src="assets/card-4.svg?v=6" alt="TuniHack: website of the hackathon run by OSSEC." width="365"></a></p>
-
-<p align="center"><a href="https://github.com/Asser-Saadaoui?tab=repositories"><img src="assets/nav-0.svg?v=6" alt="Repos" width="115"></a> <a href="https://github.com/Asser-Saadaoui/Write-ups_capture_the_cup"><img src="assets/nav-1.svg?v=6" alt="Write-ups" width="115"></a></p>
+<p align="center"><a href="https://github.com/Asser-Saadaoui?tab=repositories"><img src="https://img.shields.io/badge/Repos-all-f4f1ea?style=for-the-badge&labelColor=0b0b0d" alt="Repos: all"></a> <a href="https://github.com/Asser-Saadaoui/Write-ups_capture_the_cup"><img src="https://img.shields.io/badge/Write--ups-CTF-f4f1ea?style=for-the-badge&labelColor=0b0b0d" alt="Write-ups: CTF"></a></p>
 
 <p align="center"><a href="https://github.com/Asser-Saadaoui"><img src="https://komarev.com/ghpvc/?username=Asser-Saadaoui&amp;style=flat-square&amp;color=d7263d&amp;label=PROFILE+VIEWS" alt="Profile views"></a> &nbsp; <a href="https://github.com/Asser-Saadaoui?tab=followers"><img src="https://img.shields.io/github/followers/Asser-Saadaoui?style=flat-square&amp;label=FOLLOWERS&amp;color=d7263d&amp;labelColor=0b0b0d" alt="GitHub followers"></a></p>
 
