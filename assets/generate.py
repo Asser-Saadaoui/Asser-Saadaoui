@@ -140,7 +140,7 @@ def header(t, k):
     return W, H, b
 
 
-INTRO = "Trafalgar, tech aficionado, Barça fan, anime & series nerd, CS engineer to be, cuz why not?"
+INTRO = "Trafalgar, tech aficionado, CS engineer to be, cuz why not?"
 
 
 def intro(t, k):
@@ -168,11 +168,10 @@ def intro(t, k):
     bub = "M624,24 H946 Q970,24 970,48 V152 Q970,176 946,176 H700 L560,224 L650,176 H624 Q600,176 600,152 V48 Q600,24 624,24 Z"
     b += f'<path d="{bub}" fill="{PAPER}" stroke="{INK}" stroke-width="3.5" stroke-linejoin="round"/>'
     ln = [f'<tspan font-weight="700">Trafalgar</tspan>, tech aficionado,',
-          f'<tspan fill="{BARCA_B}" font-weight="700">Bar</tspan><tspan fill="{BARCA_G}" font-weight="700">ça</tspan> fan, anime &amp; series nerd,',
           'CS engineer to be,']
     for i, l in enumerate(ln):
-        b += f'<text x="624" y="{60+i*28}" font-family="{BODY}" font-size="18" fill="{INK}">{l}</text>'
-    b += f'<text x="624" y="{60+3*28+2}" font-family="{TITLE}" font-size="24" font-weight="900" fill="{t["acc"] if t["motif"]=="web" else RED}" letter-spacing="1">CUZ WHY NOT?</text>'
+        b += f'<text x="624" y="{70+i*32}" font-family="{BODY}" font-size="20" fill="{INK}">{l}</text>'
+    b += f'<text x="624" y="{70+2*32+10}" font-family="{TITLE}" font-size="28" font-weight="900" fill="{t["acc"] if t["motif"]=="web" else RED}" letter-spacing="1">CUZ WHY NOT?</text>'
     b += (f'<text x="{W-30}" y="{H-22}" text-anchor="end" font-family="{MONO}" font-size="12" '
           f'fill="{INK if t["motif"]=="room" else PAPER}">OSSEC · CPS · IEEE · team supernova</text>')
     b += f'<rect x="2" y="2" width="{W-4}" height="{H-4}" fill="none" stroke="{INK}" stroke-width="4"/>'

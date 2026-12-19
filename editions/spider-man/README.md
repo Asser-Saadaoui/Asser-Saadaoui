@@ -1,6 +1,6 @@
 <img src="../../assets/spider/header.svg" alt="A spider on a thread over a city at night, under a red web." width="100%">
 
-<img src="../../assets/spider/intro.svg" alt="Asser Saadaoui. Trafalgar, tech aficionado, Barça fan, anime &amp; series nerd, CS engineer to be, cuz why not?" width="100%">
+<img src="../../assets/spider/intro.svg" alt="Asser Saadaoui. Trafalgar, tech aficionado, CS engineer to be, cuz why not?" width="100%">
 
 <img src="../../assets/spider/record.svg" alt="Crew: OSSEC chairman, CPS treasurer, IEEE expert member, team supernova. Honours: Go Data Science 5.0 2nd of 350, ORBYX ML Challenge 2.0 3rd, TSYP 14 Track 2 3rd." width="100%">
 

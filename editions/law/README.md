@@ -1,6 +1,6 @@
 <img src="../../assets/law/header.svg" alt="Trafalgar Law, manga panel." width="100%">
 
-<img src="../../assets/law/intro.svg" alt="Asser Saadaoui. Trafalgar, tech aficionado, Barça fan, anime &amp; series nerd, CS engineer to be, cuz why not?" width="100%">
+<img src="../../assets/law/intro.svg" alt="Asser Saadaoui. Trafalgar, tech aficionado, CS engineer to be, cuz why not?" width="100%">
 
 <img src="../../assets/law/record.svg" alt="Crew: OSSEC chairman, CPS treasurer, IEEE expert member, team supernova. Honours: Go Data Science 5.0 2nd of 350, ORBYX ML Challenge 2.0 3rd, TSYP 14 Track 2 3rd." width="100%">
 
