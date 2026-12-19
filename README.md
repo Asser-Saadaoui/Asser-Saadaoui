@@ -10,6 +10,8 @@
 
 `Computer Science Engineering Student — ENSI`
 
+<img src="https://komarev.com/ghpvc/?username=Asser-Saadaoui&label=profile%20views&color=c9a227&style=flat-square" alt="views" />
+
 </div>
 
 <br>
@@ -22,6 +24,7 @@ Asser Saadaoui — Tunis, Tunisia
 Chairman, OSSEC Club
 Treasurer, CPS
 Member, IEEE ENSI Student Branch
+Team supernova (hackathons, ML challenges)
 
 > focus
 Machine Learning / LLM Systems / Cybersecurity
@@ -30,6 +33,15 @@ Machine Learning / LLM Systems / Cybersecurity
 ---
 
 ### PROJECTS
+
+<div align="center">
+
+<a href="https://github.com/Asser-Saadaoui/GROUND-TRUTH-UNDER-ATTACK-"><img src="https://github-readme-stats.vercel.app/api/pin/?username=Asser-Saadaoui&repo=GROUND-TRUTH-UNDER-ATTACK-&bg_color=0D1117&title_color=c9a227&text_color=c9d1d9&icon_color=c9a227&border_color=30363d&border_radius=0" alt="HawkEye" /></a>
+<a href="https://github.com/Asser-Saadaoui/ORBYX-ML-Challenge-3rd-Place-Solution"><img src="https://github-readme-stats.vercel.app/api/pin/?username=Asser-Saadaoui&repo=ORBYX-ML-Challenge-3rd-Place-Solution&bg_color=0D1117&title_color=c9a227&text_color=c9d1d9&icon_color=c9a227&border_color=30363d&border_radius=0" alt="ORBYX" /></a>
+<a href="https://github.com/Asser-Saadaoui/Go-Data-Science-2nd-Place-Solution"><img src="https://github-readme-stats.vercel.app/api/pin/?username=Asser-Saadaoui&repo=Go-Data-Science-2nd-Place-Solution&bg_color=0D1117&title_color=c9a227&text_color=c9d1d9&icon_color=c9a227&border_color=30363d&border_radius=0" alt="Go Data Science" /></a>
+<a href="https://github.com/Asser-Saadaoui/Projet-C--Arena-de-D-fis-Algorithmiques"><img src="https://github-readme-stats.vercel.app/api/pin/?username=Asser-Saadaoui&repo=Projet-C--Arena-de-D-fis-Algorithmiques&bg_color=0D1117&title_color=c9a227&text_color=c9d1d9&icon_color=c9a227&border_color=30363d&border_radius=0" alt="Algorithmic Arena" /></a>
+
+</div>
 
 **Malware Detector**
 Full-stack malware analysis platform. ML-driven risk scoring, VirtualBox sandboxing for dynamic analysis, Flask REST API, React frontend.
@@ -42,12 +54,12 @@ Competitive programming platform in C. Submission handling, automated testing, s
 
 ---
 
-### RESULT
+### RESULTS
 
 ```
-Go Data Science 5.0 Hackathon — 2nd / 350
-Stacking ensemble: DistilBERT + Logistic Regression
-Stratified K-Fold to handle class imbalance
+[2nd]  Go Data Science 5.0 ......... 2 / 350   ESG text classification, DistilBERT + LR stack
+[3rd]  ORBYX ML Challenge 2.0 ...... LB 0.752  CVE triage from security advisories
+[3rd]  TSYP 14 · Track 2 ........... HawkEye   defence against sensor data injection
 ```
 
 ---
@@ -83,3 +95,20 @@ Stratified K-Fold to handle class imbalance
 
 ---
 
+### ACTIVITY
+
+<div align="center">
+
+<img src="https://github-readme-activity-graph.vercel.app/graph?username=Asser-Saadaoui&bg_color=0D1117&color=c9d1d9&line=c9a227&point=c9d1d9&area=true&area_color=c9a227&hide_border=true" width="100%" alt="activity graph" />
+
+<img src="https://raw.githubusercontent.com/Asser-Saadaoui/Asser-Saadaoui/output/snake.svg" width="100%" alt="contribution snake" />
+
+</div>
+
+---
+
+<div align="center">
+
+`"Train it, break it, defend it. Then write down what you learned."`
+
+</div>
