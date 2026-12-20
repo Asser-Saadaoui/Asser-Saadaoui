@@ -3,7 +3,7 @@
 usage: python3 generate.py assets "trafalgar law header.jpg"   (run from the repo root)
 writes <assets>/law, <assets>/spider (editions), <assets>/cross (README cards), <assets>/profile.svg (switching) and all README files
 """
-import base64, math, os, sys
+import base64, math, os, re, sys
 
 OUT, PHOTO = sys.argv[1], sys.argv[2]
 
@@ -13,7 +13,7 @@ LYEL, AGED, SPOT = "#f5c518", "#efe3c6", "#2a1d16"  # Heart Pirates yellow, want
 TITLE = "Bangers, Impact, 'Arial Black', 'Helvetica Neue', sans-serif"
 BODY = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 MONO = "'JetBrains Mono', Consolas, 'Courier New', monospace"
-PERIOD = 12  # seconds for one Law -> Spider -> Law cycle
+PERIOD = 20  # seconds for one Law -> Spider -> Law cycle (slow on purpose: easier to read)
 
 SPIDER = dict(panel=RED, ink=NAVY, acc=RED, acc2=BLUE, tag=BLUE, side=NAVY, side_dots="wdots",
               panel_dots="dots", kit="WEB-SHOOTERS", kit_sub="spider-sense: on",
@@ -21,23 +21,38 @@ SPIDER = dict(panel=RED, ink=NAVY, acc=RED, acc2=BLUE, tag=BLUE, side=NAVY, side
 
 DEFS = f'''<defs>
   <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse">
-    <circle cx="3.5" cy="3.5" r="1.4" fill="{INK}" opacity=".28"/></pattern>
+    <circle cx="3.5" cy="3.5" r="1.4" fill="{INK}" opacity=".16"/></pattern>
   <pattern id="wdots" width="7" height="7" patternUnits="userSpaceOnUse">
-    <circle cx="3.5" cy="3.5" r="1.2" fill="{PAPER}" opacity=".18"/></pattern>
+    <circle cx="3.5" cy="3.5" r="1.2" fill="{PAPER}" opacity=".12"/></pattern>
 </defs>'''
 
 # Law's spotted hat and the crosses on his coat, as textures
-LAW_DEFS = f'''<pattern id="spots" width="64" height="64" patternUnits="userSpaceOnUse"><g fill="{SPOT}" opacity=".2">
+LAW_DEFS = f'''<pattern id="spots" width="64" height="64" patternUnits="userSpaceOnUse"><g fill="{SPOT}" opacity=".12">
     <ellipse cx="10" cy="12" rx="7" ry="5.5" transform="rotate(20 10 12)"/><ellipse cx="34" cy="8" rx="4" ry="3.5"/>
     <ellipse cx="52" cy="22" rx="6" ry="7.5" transform="rotate(-15 52 22)"/><ellipse cx="22" cy="34" rx="5" ry="4"/>
     <ellipse cx="44" cy="46" rx="8" ry="6" transform="rotate(30 44 46)"/><ellipse cx="8" cy="52" rx="4.5" ry="5"/>
     <ellipse cx="60" cy="60" rx="3.5" ry="3"/></g></pattern>
   <pattern id="crosses" width="28" height="28" patternUnits="userSpaceOnUse">
-    <path d="M14,9 V19 M9,14 H19" stroke="{PAPER}" stroke-width="2.4" opacity=".14"/></pattern>
+    <path d="M14,9 V19 M9,14 H19" stroke="{PAPER}" stroke-width="2.4" opacity=".08"/></pattern>
 '''
 
 
+KEEP = ' data-keep="1"'
+
+
+def keep(svg):
+    """Mark the animations in this piece as ones to keep."""
+    return svg.replace("<animateTransform ", "<animateTransform" + KEEP + " ").replace("<animate ", "<animate" + KEEP + " ")
+
+
+def calm(body):
+    """Comfortable to look at: remove all motion except what was marked with keep()."""
+    body = re.sub(r"<animate(?:Transform)?\b[^>]*/>", lambda m: m.group(0) if KEEP in m.group(0) else "", body)
+    return body.replace(KEEP, "")
+
+
 def doc(w, h, body, label):
+    body = calm(body)
     defs = DEFS.replace("</defs>", LAW_DEFS + "</defs>") if ("url(#spots)" in body or "url(#crosses)" in body) else DEFS
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" '
             f'role="img" aria-label="{esc(label)}">{defs}{body}</svg>\n')
@@ -49,7 +64,7 @@ def esc(s):
 
 def switching(law, spider):
     # one theme fully fades out before the other fades in, so they never blend on screen
-    fade = lambda v, k: (f'<animate attributeName="opacity" values="{v}" keyTimes="{k}" '
+    fade = lambda v, k: (f'<animate data-keep="1" attributeName="opacity" values="{v}" keyTimes="{k}" '
                          f'dur="{PERIOD}s" repeatCount="indefinite"/>')
     return (f'<g>{law}{fade("1;1;0;0;1", "0;.46;.48;.98;1")}</g>'
             f'<g opacity="0">{spider}{fade("0;0;1;1;0;0", "0;.48;.5;.94;.96;1")}</g>')
@@ -217,7 +232,7 @@ def header_spider(k):
         x += bw + 3
     b += "".join(sky)
     b += (f'<g><line x1="780" y1="0" x2="780" y2="112" stroke="{INK}" stroke-width="1.5"/>{spider(780, 120, 1.6)}'
-          f'<animateTransform attributeName="transform" type="rotate" values="-7 780 0;7 780 0;-7 780 0" dur="3.2s" repeatCount="indefinite"/></g>')
+          f'<animateTransform data-keep="1" attributeName="transform" type="rotate" values="-7 780 0;7 780 0;-7 780 0" dur="3.2s" repeatCount="indefinite"/></g>')
     b += (f'<g><rect x="30" y="26" width="336" height="46" fill="{GOLD}" stroke="{INK}" stroke-width="3"/>'
           f'<text x="46" y="57" font-family="{TITLE}" font-size="22" font-weight="900" fill="{INK}" letter-spacing="1">MEANWHILE, IN TUNIS...</text></g>')
     b += f'<rect x="1.5" y="1.5" width="{W-3}" height="{H-3}" fill="none" stroke="{INK}" stroke-width="3"/>'
@@ -233,7 +248,7 @@ def intro_law(k):
     lp, rp = f"M6,6 H580 L520,{H-6} H6 Z", f"M592,6 H{W-6} V{H-6} H532 Z"
     b = f'<rect width="{W}" height="{H}" fill="{PAPER}"/>'
     b += f'<path d="{lp}" fill="{INK}" stroke="{INK}" stroke-width="4"/><path d="{lp}" fill="url(#crosses)"/>'
-    b += f'<clipPath id="{k}lp"><path d="{lp}"/></clipPath><g clip-path="url(#{k}lp)">{room(430, 125, 92, dur=5)}{mes(430, 125, 32)}</g>'
+    b += f'<clipPath id="{k}lp"><path d="{lp}"/></clipPath><g clip-path="url(#{k}lp)">{keep(room(430, 125, 92, dur=5))}{mes(430, 125, 32)}</g>'
     b += f'<path d="{rp}" fill="{PAPER}" stroke="{INK}" stroke-width="4"/><path d="{rp}" fill="url(#spots)"/>'
     b += f'<text x="34" y="50" font-family="{MONO}" font-size="13" letter-spacing="4" fill="{LYEL}">SURGEON OF DEATH · ENSI</text>'
     b += f'<text x="30" y="130" font-family="{TITLE}" font-size="76" font-weight="900" fill="{PAPER}" letter-spacing="2">ASSER</text>'
@@ -513,7 +528,7 @@ def card_spider(k, i):
     return W, H, b + bar(W, H, RED), alt
 
 
-def card_cross(k, i):
+def card_cross(k, i, n):
     """Crossover card for the main README: Law's ability on the left, Spidey's web strip on the right.
     It carries both themes at once, so it never falls out of step with the switching image above it."""
     repo, tag, title, desc, alt = CARDS[i]
@@ -521,7 +536,6 @@ def card_cross(k, i):
     name, icon = LAW_ICONS[i]
     sx = W - 104
     b = f'<rect x="4" y="4" width="{W-8}" height="{H-8}" fill="{PAPER}" stroke="{INK}" stroke-width="4"/>'
-    b += f'<rect x="154" y="4" width="{sx-154}" height="{H-8}" fill="url(#spots)" opacity=".35"/>'
     # Law side
     b += f'<clipPath id="{k}ic{i}"><rect x="4" y="4" width="150" height="{H-8}"/></clipPath><g clip-path="url(#{k}ic{i})">'
     b += f'<rect x="4" y="4" width="150" height="{H-8}" fill="{INK}"/><rect x="4" y="4" width="150" height="{H-8}" fill="url(#crosses)"/>'
@@ -536,11 +550,9 @@ def card_cross(k, i):
     b += (f'<g><line x1="{px}" y1="0" x2="{px}" y2="70" stroke="{PAPER}" stroke-width="1.3"/>{spider(px, 80, .9, color=RED)}'
           f'<animateTransform attributeName="transform" type="rotate" values="-12 {px} 0;12 {px} 0;-12 {px} 0" '
           f'dur="{3 + i*.3:.1f}s" repeatCount="indefinite"/></g>')
-    b += f'<text x="{px}" y="{H-20}" text-anchor="middle" font-family="{MONO}" font-size="10" letter-spacing="2" fill="{PAPER}">CASE #{i+1}</text></g>'
+    b += f'<text x="{px}" y="{H-20}" text-anchor="middle" font-family="{MONO}" font-size="10" letter-spacing="2" fill="{PAPER}">CASE #{n}</text></g>'
     b += f'<path d="M{sx+14},4 L{sx-14},{H-4}" stroke="{INK}" stroke-width="4"/>'
-    b = card_text(b, W, H, f"OP-0{i+1} · {tag}", title, desc, RED)
-    b += (f'<rect x="4" y="{H-12}" width="0" height="8" fill="{LYEL}"><animate attributeName="width" values="0;{sx-18};{sx-18}" '
-          f'keyTimes="0;.4;1" dur="4s" repeatCount="indefinite"/></rect>')
+    b = card_text(b, W, H, f"OP-0{n} · {tag}", title, desc, RED)
     return W, H, b, alt
 
 
@@ -662,12 +674,9 @@ def contrib_law(k):
           f'stroke-dasharray="7 6"><animate attributeName="stroke-dashoffset" values="0;-26" dur="1.6s" repeatCount="indefinite"/></ellipse>')
     body, top = towers(OX, OY, k, pal)
     b += body
-    b += (f'<clipPath id="{k}dome">{dome}</clipPath><g clip-path="url(#{k}dome)">'
-          f'<rect x="300" y="0" width="34" height="{H}" fill="{ROOMB}" opacity=".16"><animate attributeName="x" '
-          f'values="300;1000;1000" keyTimes="0;.6;1" dur="6s" repeatCount="indefinite"/></rect></g>')
     if top:
         b += (f'<line x1="{top[0]:.1f}" y1="{top[1]-4:.1f}" x2="{top[0]:.1f}" y2="{top[1]-30:.1f}" stroke="{ROOMB}" stroke-width="1.5" stroke-dasharray="3 3"/>'
-              + heart(round(top[0], 1), round(top[1] - 44, 1), 11, RED, stroke=INK))
+              + keep(heart(round(top[0], 1), round(top[1] - 44, 1), 11, RED, stroke=INK)))
     # left column
     b += f'<rect x="4" y="4" width="300" height="46" fill="{LYEL}"/>'
     b += f'<text x="22" y="37" font-family="{TITLE}" font-size="24" font-weight="900" fill="{INK}" letter-spacing="2">OPERATING TABLE</text>'
@@ -709,7 +718,7 @@ def contrib_spider(k):
         ax, ay = top[0] + 120, 4
         b += (f'<g><line x1="{ax:.1f}" y1="{ay}" x2="{top[0]:.1f}" y2="{top[1]-40:.1f}" stroke="{PAPER}" stroke-width="1.5"/>'
               f'{spider(round(top[0], 1), round(top[1] - 30, 1), 1.1, color=RED)}'
-              f'<animateTransform attributeName="transform" type="rotate" values="-10 {ax:.1f} {ay};8 {ax:.1f} {ay};-10 {ax:.1f} {ay}" '
+              f'<animateTransform data-keep="1" attributeName="transform" type="rotate" values="-10 {ax:.1f} {ay};8 {ax:.1f} {ay};-10 {ax:.1f} {ay}" '
               f'dur="3.4s" repeatCount="indefinite"/></g>')
     b += f'<rect x="4" y="4" width="300" height="46" fill="{RED}"/>'
     b += f'<text x="22" y="37" font-family="{TITLE}" font-size="24" font-weight="900" fill="{PAPER}" letter-spacing="2">NIGHT PATROL</text>'
@@ -744,10 +753,11 @@ for i in range(len(NAVS)):
 
 # One image for the switching part: every piece shares a single animation clock,
 # so Law and Spider-Man always flip together (separate <img>s drift apart).
-LAYOUT = [("header", 0, 0, 1), ("intro", 0, 369, 1), ("record", 0, 655, 1), ("kit", 0, 981, 1),
-          ("contrib", 0, 1357, 1), ("sign", 180, 1773, 1)]
-PROFILE_H = 1773 + 76
-PROFILE_ALT = ("Asser Saadaoui. " + INTRO + " " + CREW_ALT + " " + KIT_ALT + " " + CONTRIB_ALT +
+LAYOUT = [("header", 0, 0, 1), ("intro", 0, 357, 1), ("record", 0, 631, 1), ("contrib", 0, 945, 1)]
+PROFILE_H = 945 + 380
+FEATURED = [0, 1, 2, 5]   # cards on the main README; the editions show all of them
+TOOLS = "Python · PyTorch · Hugging Face · scikit-learn · pandas · React · Node.js · C · Linux"
+PROFILE_ALT = ("Asser Saadaoui. " + INTRO + " " + CREW_ALT + " " + CONTRIB_ALT +
                " Switches between a Trafalgar Law and a Spider-Man theme.")
 
 for d in ("law", "spider", "cross"):
@@ -760,8 +770,10 @@ for name, law_fn, spider_fn, label in ASSETS:
     open(f"{OUT}/law/{name}.svg", "w").write(doc(W, H, law[2], label))
     open(f"{OUT}/spider/{name}.svg", "w").write(doc(W, H, spi[2], label))
     pieces[name] = (law[2], spi[2], W, H)
-for i in range(len(CARDS)):
-    W, H, b, alt = card_cross("x", i)
+for f in os.listdir(f"{OUT}/cross"):
+    os.remove(f"{OUT}/cross/{f}")
+for n, i in enumerate(FEATURED, 1):
+    W, H, b, alt = card_cross("x", i, n)
     open(f"{OUT}/cross/card-{i}.svg", "w").write(doc(W, H, b, alt))
 
 # nested <svg> clips each piece to its own box (the banner's speed lines would leak otherwise)
@@ -776,19 +788,20 @@ GH = "https://github.com/Asser-Saadaoui/"
 
 
 def v(src):
-    """Image URL plus a fingerprint of its content: GitHub's image cache keys on the URL,
-    so a changed file gets a new URL and can never be served stale."""
+    """Image URL plus a fingerprint of its content. Note: github.com redirects to raw.githubusercontent.com
+    and drops the query, so this alone doesn't defeat the browser's 5-minute cache of the raw file."""
     import hashlib, re
     path = os.path.normpath(os.path.join(ROOT, re.sub(r"^(\.\./)+", "", src)))
     return f"{src}?v={hashlib.sha1(open(path, 'rb').read()).hexdigest()[:8]}"
 
 
-def cards_html(src):
+def cards_html(src, which=None):
+    which = list(range(len(CARDS))) if which is None else which
     rows = []
-    for r in range(0, len(CARDS), 2):
+    for r in range(0, len(which), 2):
         rows.append('<p align="center">' + " ".join(
             f'<a href="{GH}{CARDS[i][0]}"><img src="{v(f'{src}/card-{i}.svg')}" alt="{esc(CARDS[i][4])}" width="49%"></a>'
-            for i in range(r, min(r + 2, len(CARDS)))) + "</p>")
+            for i in which[r:r + 2]) + "</p>")
     return "\n\n".join(rows)
 
 
@@ -809,15 +822,16 @@ def footer(up):
 
 main = f"""<img src="{v('assets/profile.svg')}" alt="{esc(PROFILE_ALT)}" width="100%">
 
-{cards_html("assets/cross")}
+<p align="center"><b>Asser Saadaoui</b> · CS engineering student at ENSI<br>
+Chairman of <a href="https://github.com/O-S-S-E-C">OSSEC</a>, the Open Source Software ENSI Club · AI, cybersecurity and a bit of everything in software</p>
 
-{navs_html("assets/law")}
+<p align="center"><sub>{TOOLS}</sub></p>
 
-<p align="center"><strong>Asser Saadaoui</strong> · CS engineering at ENSI<br>Chairman of <a href="https://github.com/O-S-S-E-C">OSSEC</a>, the Open Source Software ENSI Club. AI, cybersecurity, and a bit of everything in software.</p>
+{cards_html("assets/cross", FEATURED)}
 
-{badges("0b0b0d")}
+<p align="center"><sub><a href="https://github.com/Asser-Saadaoui?tab=repositories">All repositories</a> &nbsp;·&nbsp; <a href="https://github.com/O-S-S-E-C">OSSEC</a> &nbsp;·&nbsp; <a href="editions/law/README.md">Law edition</a> &nbsp;·&nbsp; <a href="editions/spider-man/README.md">Spider-Man edition</a></sub></p>
 
-{footer("")}
+<p align="center"><img src="https://komarev.com/ghpvc/?username=Asser-Saadaoui&amp;style=flat-square&amp;color=0b0b0d&amp;label=PROFILE+VIEWS" alt="Profile views"></p>
 """
 open(f"{ROOT}/README.md", "w").write(main)
 
