@@ -1,7 +1,7 @@
 """Profile assets: Law and Spider-Man themes, plus a version that switches between them.
 
-usage: python3 generate.py assets "trafalgar law header.jpg"
-writes <assets>/law/*.svg and <assets>/spider/*.svg (editions) and <assets>/profile.svg (switching, one image)
+usage: python3 generate.py assets "trafalgar law header.jpg"   (run from the repo root)
+writes <assets>/law, <assets>/spider (editions), <assets>/cross (README cards), <assets>/profile.svg (switching) and all README files
 """
 import base64, math, os, sys
 
@@ -48,9 +48,11 @@ def esc(s):
 
 
 def switching(law, spider):
-    fade = lambda v: (f'<animate attributeName="opacity" values="{v}" keyTimes="0;.46;.5;.96;1" '
-                      f'dur="{PERIOD}s" repeatCount="indefinite"/>')
-    return f'<g>{law}{fade("1;1;0;0;1")}</g><g opacity="0">{spider}{fade("0;0;1;1;0")}</g>'
+    # one theme fully fades out before the other fades in, so they never blend on screen
+    fade = lambda v, k: (f'<animate attributeName="opacity" values="{v}" keyTimes="{k}" '
+                         f'dur="{PERIOD}s" repeatCount="indefinite"/>')
+    return (f'<g>{law}{fade("1;1;0;0;1", "0;.46;.48;.98;1")}</g>'
+            f'<g opacity="0">{spider}{fade("0;0;1;1;0;0", "0;.48;.5;.94;.96;1")}</g>')
 
 
 # ---------- shared shapes ----------
@@ -277,10 +279,10 @@ def intro_spider(k):
     return W, H, b
 
 
-CREW = [("CHAIRMAN", "OSSEC · open source club"),
-        ("TREASURER", "CPS"),
-        ("EXPERT MEMBER", "IEEE"),
-        ("COMPETITOR", "team supernova")]
+CREW = [("CHAIRMAN", "OSSEC", "Open Source Software ENSI Club"),
+        ("TREASURER", "CPS", ""),
+        ("EXPERT MEMBER", "IEEE", ""),
+        ("COMPETITOR", "team supernova", "")]
 HONOURS = [("2ND", "Go Data Science 5.0", "2nd / 350"),
            ("3RD", "ORBYX ML 2.0", "CVE triage"),
            ("3RD", "TSYP 14 · Track 2", "HawkEye")]
@@ -288,11 +290,15 @@ HONOURS = [("2ND", "Go Data Science 5.0", "2nd / 350"),
 
 def crew_rows(bullet):
     b = ""
-    for i, (role, org) in enumerate(CREW):
+    for i, (role, org, sub) in enumerate(CREW):
         y = 98 + i * 52
         b += bullet(y)
         b += f'<text x="64" y="{y}" font-family="{TITLE}" font-size="19" font-weight="900" fill="{INK}" letter-spacing="1">{role}</text>'
-        b += f'<text x="268" y="{y-1}" font-family="{BODY}" font-size="14.5" fill="{INK}">{esc(org)}</text>'
+        if sub:
+            b += f'<text x="268" y="{y-8}" font-family="{BODY}" font-size="14.5" font-weight="700" fill="{INK}">{esc(org)}</text>'
+            b += f'<text x="268" y="{y+9}" font-family="{BODY}" font-size="12.5" fill="{INK}" opacity=".85">{esc(sub)}</text>'
+        else:
+            b += f'<text x="268" y="{y-1}" font-family="{BODY}" font-size="14.5" fill="{INK}">{esc(org)}</text>'
         if i < len(CREW) - 1:
             b += f'<line x1="30" y1="{y+20}" x2="470" y2="{y+20}" stroke="{INK}" stroke-width="1" opacity=".25"/>'
     return b
@@ -425,25 +431,48 @@ def sign_spider(k):
     return W, H, b
 
 
-CARDS = [  # pinned repos
-    ("GROUND-TRUTH-UNDER-ATTACK-", "TSYP 14 · TRACK 2 · 3RD", "HawkEye", ["Four-layer defence against forged", "readings in weather sensors."]),
-    ("Go-Data-Science-2nd-Place-Solution", "GO DATA SCIENCE 5.0 · 2ND/350", "ESG Classifier", ["Sorts corporate text into E / S / G", "with a stacked ensemble."]),
-    ("ORBYX-ML-Challenge-3rd-Place-Solution", "ORBYX ML 2.0 · 3RD", "CVE Triage", ["Labels security advisories with", "DistilBERT + TF-IDF. LB 0.752."]),
-    ("ossec-website", "OSSEC · CLUB SITE", "OSSEC", ["The open source club at ENSI.", "React, Vite, TypeScript, Tailwind."]),
-    ("Tunihack-website", "OSSEC · HACKATHON SITE", "TuniHack", ["Site for TuniHack, the hackathon", "run by OSSEC at ENSI."]),
+CARDS = [  # repo, tag, title, two lines, alt text
+    ("GROUND-TRUTH-UNDER-ATTACK-", "TSYP 14 · TRACK 2 · 3RD", "HawkEye", ["Four-layer defence against forged", "readings in weather sensors."],
+     "HawkEye: four-layer defence against forged readings in weather sensors. TSYP 14, 3rd."),
+    ("Go-Data-Science-2nd-Place-Solution", "GO DATA SCIENCE 5.0 · 2ND", "ESG Classifier", ["Sorts corporate text into E / S / G", "with a stacked ensemble."],
+     "ESG Classifier: sorts corporate text into E, S and G with a stacked ensemble. Go Data Science 5.0, 2nd of 350."),
+    ("ORBYX-ML-Challenge-3rd-Place-Solution", "ORBYX ML 2.0 · 3RD", "CVE Triage", ["Labels security advisories with", "DistilBERT + TF-IDF. LB 0.752."],
+     "CVE Triage: labels security advisories with DistilBERT and TF-IDF. ORBYX ML 2.0, 3rd."),
+    ("ossec-website", "OSSEC · CLUB SITE", "OSSEC", ["Site of the Open Source Software", "ENSI Club. React, Vite, Tailwind."],
+     "OSSEC: website of the Open Source Software ENSI Club, built with React, Vite and Tailwind."),
+    ("Tunihack-website", "OSSEC · HACKATHON SITE", "TuniHack", ["Site for TuniHack, the hackathon", "run by OSSEC at ENSI."],
+     "TuniHack: website of the hackathon run by OSSEC."),
+    ("Write-ups_capture_the_cup", "OSSEC · CTF · OCT 2026", "Capture The Cup", ["Forensics challenges I wrote:", "stego, appended ZIPs, PE, XOR."],
+     "Capture The Cup: forensics challenges written for OSSEC's CTF, with write-ups."),
 ]
 SCALPEL = (f'<path d="M50,99 L104,37 L110,43 L58,103 Z" fill="{PAPER}"/>'
            f'<path d="M104,37 L116,27 L118,35 L110,43 Z" fill="{LYEL}"/>')
+
+
+def scan(cx, cy):
+    """ROOM 'Scan': a dome sweeping over a file to find what's hidden in it."""
+    f = (f'<path d="M{cx-18},{cy-26} H{cx+8} L{cx+20},{cy-14} V{cy+26} H{cx-18} Z" fill="{PAPER}" stroke="{INK}" stroke-width="2"/>'
+         f'<path d="M{cx+8},{cy-26} V{cy-14} H{cx+20}" fill="none" stroke="{INK}" stroke-width="1.5"/>'
+         + "".join(f'<line x1="{cx-12}" y1="{cy-12+j*8}" x2="{cx+(14 if j % 2 else 6)}" y2="{cy-12+j*8}" stroke="{INK}" stroke-width="2" opacity=".5"/>' for j in range(4))
+         + f'<path d="M{cx-6},{cy+22} V{cy+8} l10,3 -10,3" fill="{RED}" stroke="{INK}" stroke-width="1.2" opacity="0">'
+           f'<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.45;.5;.9;1" dur="3s" repeatCount="indefinite"/></path>')
+    sweep = (f'<rect x="{cx-48}" y="{cy-48}" width="96" height="4" fill="{ROOMB}" opacity=".9">'
+             f'<animate attributeName="y" values="{cy-48};{cy+44};{cy-48}" dur="3s" repeatCount="indefinite"/></rect>')
+    return (f'<circle cx="{cx}" cy="{cy}" r="46" fill="{ROOMB}" fill-opacity=".1" stroke="{ROOMB}" stroke-width="2" stroke-dasharray="6 5"/>'
+            f'<clipPath id="scanclip"><circle cx="{cx}" cy="{cy}" r="46"/></clipPath>{f}<g clip-path="url(#scanclip)">{sweep}</g>')
+
+
 LAW_ICONS = [("ROOM", lambda: room(79, 66, 46, dur=4) + SCALPEL),
              ("SHAMBLES", lambda: shambles(79, 66)),
              ("MES", lambda: mes(79, 66, 36)),
              ("KIKOKU", lambda: kikoku(76, 68)),
-             ("POLAR TANG", lambda: polar_tang(82, 66))]
+             ("POLAR TANG", lambda: polar_tang(82, 66)),
+             ("SCAN", lambda: scan(79, 64))]
 
 
 def card_text(b, W, H, tag, title, desc, tag_color):
     b += f'<text x="176" y="38" font-family="{MONO}" font-size="11.5" letter-spacing="1.2" fill="{tag_color}">{esc(tag)}</text>'
-    b += f'<text x="174" y="78" font-family="{TITLE}" font-size="34" font-weight="900" fill="{INK}">{esc(title)}</text>'
+    b += f'<text x="174" y="78" font-family="{TITLE}" font-size="{34 if len(title) < 15 else 29}" font-weight="900" fill="{INK}">{esc(title)}</text>'
     for j, line in enumerate(desc):
         b += f'<text x="176" y="{106+j*20}" font-family="{BODY}" font-size="14.5" fill="{INK}">{esc(line)}</text>'
     return b
@@ -455,7 +484,7 @@ def bar(W, H, color):
 
 
 def card_law(k, i):
-    repo, tag, title, desc = CARDS[i]
+    repo, tag, title, desc, alt = CARDS[i]
     W, H = 570, 150
     name, icon = LAW_ICONS[i]
     b = f'<rect x="4" y="4" width="{W-8}" height="{H-8}" fill="{PAPER}" stroke="{INK}" stroke-width="4"/>'
@@ -465,12 +494,12 @@ def card_law(k, i):
     b += icon()
     b += f'<text x="79" y="132" text-anchor="middle" font-family="{MONO}" font-size="10" letter-spacing="2" fill="{LYEL}">{name}</text></g>'
     b = card_text(b, W, H, f"OP-0{i+1} · {tag}", title, desc, RED)
-    return W, H, b + bar(W, H, LYEL), f"{title}: {' '.join(desc)}"
+    return W, H, b + bar(W, H, LYEL), alt
 
 
 def card_spider(k, i):
     t = SPIDER
-    repo, tag, title, desc = CARDS[i]
+    repo, tag, title, desc, alt = CARDS[i]
     W, H = 570, 150
     tag = t["pfx"].format(n=i + 1) + " · " + tag
     b = f'<rect x="4" y="4" width="{W-8}" height="{H-8}" fill="{PAPER}" stroke="{INK}" stroke-width="4"/>'
@@ -481,11 +510,42 @@ def card_spider(k, i):
     b += "</g>"
     b += f'<rect x="{W-110}" y="4" width="106" height="{H-8}" fill="url(#dots)" opacity=".6"/>'
     b = card_text(b, W, H, tag, title, desc, t["tag"])
-    return W, H, b + bar(W, H, RED), f"{title}: {' '.join(desc)}"
+    return W, H, b + bar(W, H, RED), alt
+
+
+def card_cross(k, i):
+    """Crossover card for the main README: Law's ability on the left, Spidey's web strip on the right.
+    It carries both themes at once, so it never falls out of step with the switching image above it."""
+    repo, tag, title, desc, alt = CARDS[i]
+    W, H = 570, 150
+    name, icon = LAW_ICONS[i]
+    sx = W - 104
+    b = f'<rect x="4" y="4" width="{W-8}" height="{H-8}" fill="{PAPER}" stroke="{INK}" stroke-width="4"/>'
+    b += f'<rect x="154" y="4" width="{sx-154}" height="{H-8}" fill="url(#spots)" opacity=".35"/>'
+    # Law side
+    b += f'<clipPath id="{k}ic{i}"><rect x="4" y="4" width="150" height="{H-8}"/></clipPath><g clip-path="url(#{k}ic{i})">'
+    b += f'<rect x="4" y="4" width="150" height="{H-8}" fill="{INK}"/><rect x="4" y="4" width="150" height="{H-8}" fill="url(#crosses)"/>'
+    b += icon()
+    b += f'<text x="79" y="132" text-anchor="middle" font-family="{MONO}" font-size="10" letter-spacing="2" fill="{LYEL}">{name}</text></g>'
+    # Spider side: a slanted navy strip, web from the corner, Spidey swinging in on a thread
+    strip = f"M{sx+14},4 H{W-4} V{H-4} H{sx-14} Z"
+    b += f'<clipPath id="{k}sp{i}"><path d="{strip}"/></clipPath><g clip-path="url(#{k}sp{i})">'
+    b += f'<path d="{strip}" fill="{NAVY}"/><path d="{strip}" fill="url(#wdots)"/>'
+    b += web(W - 4, 4, 130, spokes=6, rings=5, a0=90, a1=180, color=PAPER, sw=1.1, op=.45)
+    px = sx + 52
+    b += (f'<g><line x1="{px}" y1="0" x2="{px}" y2="70" stroke="{PAPER}" stroke-width="1.3"/>{spider(px, 80, .9, color=RED)}'
+          f'<animateTransform attributeName="transform" type="rotate" values="-12 {px} 0;12 {px} 0;-12 {px} 0" '
+          f'dur="{3 + i*.3:.1f}s" repeatCount="indefinite"/></g>')
+    b += f'<text x="{px}" y="{H-20}" text-anchor="middle" font-family="{MONO}" font-size="10" letter-spacing="2" fill="{PAPER}">CASE #{i+1}</text></g>'
+    b += f'<path d="M{sx+14},4 L{sx-14},{H-4}" stroke="{INK}" stroke-width="4"/>'
+    b = card_text(b, W, H, f"OP-0{i+1} · {tag}", title, desc, RED)
+    b += (f'<rect x="4" y="{H-12}" width="0" height="8" fill="{LYEL}"><animate attributeName="width" values="0;{sx-18};{sx-18}" '
+          f'keyTimes="0;.4;1" dur="4s" repeatCount="indefinite"/></rect>')
+    return W, H, b, alt
 
 
 NAVS = [("REPOS", "https://github.com/Asser-Saadaoui?tab=repositories"),
-        ("WRITE-UPS", "https://github.com/Asser-Saadaoui/Write-ups_capture_the_cup")]
+        ("OSSEC", "https://github.com/O-S-S-E-C")]
 
 
 def nav(i, fill, fg, stroke):
@@ -498,29 +558,28 @@ def nav(i, fill, fg, stroke):
 
 
 # ---------- write ----------
+CREW_ALT = ("Crew: chairman of OSSEC (Open Source Software ENSI Club), CPS treasurer, IEEE expert member, team supernova. "
+            "Honours: Go Data Science 5.0 2nd of 350, ORBYX ML Challenge 2.0 3rd, TSYP 14 Track 2 3rd.")
+KIT_ALT = "Tools: Python, PyTorch, Hugging Face, scikit-learn, pandas, NumPy, C/C++, JavaScript, React, Node.js, Flask, Linux."
 ASSETS = [("header", header_law, header_spider, "Header: Trafalgar Law manga panel, switching with a Spider-Man web over a city at night."),
           ("intro", intro_law, intro_spider, "Asser Saadaoui. " + INTRO),
-          ("record", record_law, record_spider, "Crew: OSSEC chairman, CPS treasurer, IEEE expert member, team supernova. Honours: Go Data Science 5.0 2nd of 350, ORBYX ML Challenge 2.0 3rd, TSYP 14 Track 2 3rd."),
-          ("kit", kit_law, kit_spider, "Tools: Python, PyTorch, Hugging Face, scikit-learn, pandas, NumPy, C/C++, JavaScript, React, Node.js, Flask, Linux."),
-          ("sign", sign_law, sign_spider, "Missions log")]
+          ("record", record_law, record_spider, CREW_ALT),
+          ("kit", kit_law, kit_spider, KIT_ALT),
+          ("sign", sign_law, sign_spider, "Operations log")]
 for i in range(len(CARDS)):
     ASSETS.append((f"card-{i}", lambda k, i=i: card_law(k, i), lambda k, i=i: card_spider(k, i), ""))
 for i in range(len(NAVS)):
     ASSETS.append((f"nav-{i}", lambda k, i=i: nav(i, INK, LYEL, LYEL), lambda k, i=i: nav(i, RED, PAPER, NAVY), NAVS[i][0].title()))
 
-# One image for the switching README: every piece shares a single animation clock,
+# One image for the switching part: every piece shares a single animation clock,
 # so Law and Spider-Man always flip together (separate <img>s drift apart).
 LAYOUT = [("header", 0, 0, 1), ("intro", 0, 369, 1), ("record", 0, 655, 1), ("kit", 0, 981, 1),
-          ("sign", 276, 1365, .7),
-          ("card-0", 0, 1446, .86), ("card-1", 510, 1446, .86),
-          ("card-2", 0, 1595, .86), ("card-3", 510, 1595, .86),
-          ("card-4", 255, 1744, .86)]
-PROFILE_H = 1744 + round(150 * .86)
-PROFILE_ALT = ("Asser Saadaoui. " + INTRO + " Crew: OSSEC chairman, CPS treasurer, IEEE expert member, team supernova. "
-               "Honours: Go Data Science 5.0 2nd of 350, ORBYX ML Challenge 2.0 3rd, TSYP 14 Track 2 3rd. "
-               "Projects: HawkEye, ESG Classifier, CVE Triage, OSSEC, TuniHack. Switches between a Trafalgar Law and a Spider-Man theme.")
+          ("sign", 180, 1361, 1)]
+PROFILE_H = 1361 + 76
+PROFILE_ALT = ("Asser Saadaoui. " + INTRO + " " + CREW_ALT + " " + KIT_ALT +
+               " Switches between a Trafalgar Law and a Spider-Man theme.")
 
-for d in ("law", "spider"):
+for d in ("law", "spider", "cross"):
     os.makedirs(f"{OUT}/{d}", exist_ok=True)
 pieces = {}
 for name, law_fn, spider_fn, label in ASSETS:
@@ -530,9 +589,80 @@ for name, law_fn, spider_fn, label in ASSETS:
     open(f"{OUT}/law/{name}.svg", "w").write(doc(W, H, law[2], label))
     open(f"{OUT}/spider/{name}.svg", "w").write(doc(W, H, spi[2], label))
     pieces[name] = (law[2], spi[2], W, H)
+for i in range(len(CARDS)):
+    W, H, b, alt = card_cross("x", i)
+    open(f"{OUT}/cross/card-{i}.svg", "w").write(doc(W, H, b, alt))
 
 # nested <svg> clips each piece to its own box (the banner's speed lines would leak otherwise)
 place = lambda idx: "".join(f'<svg x="{x}" y="{y}" width="{pieces[n][2]*sc:g}" height="{pieces[n][3]*sc:g}" '
                             f'viewBox="0 0 {pieces[n][2]} {pieces[n][3]}">{pieces[n][idx]}</svg>' for n, x, y, sc in LAYOUT)
 open(f"{OUT}/profile.svg", "w").write(doc(1000, PROFILE_H, switching(place(0), place(1)), PROFILE_ALT))
+
+
+# ---------- READMEs ----------
+ROOT = os.path.dirname(os.path.abspath(OUT))
+GH = "https://github.com/Asser-Saadaoui/"
+
+
+def cards_html(src):
+    rows = []
+    for r in range(0, len(CARDS), 2):
+        rows.append('<p align="center">' + " ".join(
+            f'<a href="{GH}{CARDS[i][0]}"><img src="{src}/card-{i}.svg" alt="{esc(CARDS[i][4])}" width="49%"></a>'
+            for i in range(r, min(r + 2, len(CARDS)))) + "</p>")
+    return "\n\n".join(rows)
+
+
+def navs_html(src):
+    return '<p align="center">' + " ".join(
+        f'<a href="{url}"><img src="{src}/nav-{i}.svg" alt="{lab.title()}" width="115"></a>' for i, (lab, url) in enumerate(NAVS)) + "</p>"
+
+
+def badges(color):
+    return (f'<p align="center"><a href="https://github.com/Asser-Saadaoui"><img src="https://komarev.com/ghpvc/?username=Asser-Saadaoui&amp;style=flat-square&amp;color={color}&amp;label=PROFILE+VIEWS" alt="Profile views"></a> &nbsp; '
+            f'<a href="https://github.com/Asser-Saadaoui?tab=followers"><img src="https://img.shields.io/github/followers/Asser-Saadaoui?style=flat-square&amp;label=FOLLOWERS&amp;color={color}&amp;labelColor=0b0b0d" alt="GitHub followers"></a></p>')
+
+
+def footer(up):
+    return (f'<p align="center"><sub><a href="{up}README.md">Switching</a> &nbsp;·&nbsp; <a href="{up}editions/law/README.md">Law edition</a>'
+            f' &nbsp;·&nbsp; <a href="{up}editions/spider-man/README.md">Spider-Man edition</a></sub></p>')
+
+
+main = f"""<img src="assets/profile.svg" alt="{esc(PROFILE_ALT)}" width="100%">
+
+{cards_html("assets/cross")}
+
+{navs_html("assets/law")}
+
+<p align="center"><strong>Asser Saadaoui</strong> · CS engineering at ENSI<br>Chairman of <a href="https://github.com/O-S-S-E-C">OSSEC</a>, the Open Source Software ENSI Club. AI, cybersecurity, and a bit of everything in software.</p>
+
+{badges("0b0b0d")}
+
+{footer("")}
+"""
+open(f"{ROOT}/README.md", "w").write(main)
+
+for theme, d, color in (("law", "law", "f5c518"), ("spider", "spider-man", "d7263d")):
+    a = f"../../assets/{theme}"
+    page = f"""<img src="{a}/header.svg" alt="{'Trafalgar Law, manga panel.' if theme == 'law' else 'Spider-Man web over a city at night.'}" width="100%">
+
+<img src="{a}/intro.svg" alt="Asser Saadaoui. {esc(INTRO)}" width="100%">
+
+<img src="{a}/record.svg" alt="{esc(CREW_ALT)}" width="100%">
+
+<img src="{a}/kit.svg" alt="{esc(KIT_ALT)}" width="100%">
+
+<p align="center"><img src="{a}/sign.svg" alt="Operations log" width="64%"></p>
+
+{cards_html(a)}
+
+{navs_html(a)}
+
+{badges(color)}
+
+<hr>
+
+{footer("../../")}
+"""
+    open(f"{ROOT}/editions/{d}/README.md", "w").write(page)
 print("ok")

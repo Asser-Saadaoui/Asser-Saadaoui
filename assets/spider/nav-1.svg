@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="150" height="46" viewBox="0 0 150 46" role="img" aria-label="Write-Ups"><defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="150" height="46" viewBox="0 0 150 46" role="img" aria-label="Ossec"><defs>
   <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse">
     <circle cx="3.5" cy="3.5" r="1.4" fill="#0b0b0d" opacity=".28"/></pattern>
   <pattern id="wdots" width="7" height="7" patternUnits="userSpaceOnUse">
     <circle cx="3.5" cy="3.5" r="1.2" fill="#f4f1ea" opacity=".18"/></pattern>
-</defs><path d="M10,4 H146 L140,42 H4 Z" fill="#d7263d" stroke="#0a1230" stroke-width="3"/><text x="75.0" y="31" text-anchor="middle" font-family="Bangers, Impact, 'Arial Black', 'Helvetica Neue', sans-serif" font-size="16" font-weight="900" fill="#f4f1ea" letter-spacing="2">WRITE-UPS</text></svg>
+</defs><path d="M10,4 H146 L140,42 H4 Z" fill="#d7263d" stroke="#0a1230" stroke-width="3"/><text x="75.0" y="31" text-anchor="middle" font-family="Bangers, Impact, 'Arial Black', 'Helvetica Neue', sans-serif" font-size="20" font-weight="900" fill="#f4f1ea" letter-spacing="2">OSSEC</text></svg>

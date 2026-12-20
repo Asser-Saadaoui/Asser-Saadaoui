@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="570" height="150" viewBox="0 0 570 150" role="img" aria-label="CVE Triage: Labels security advisories with DistilBERT + TF-IDF. LB 0.752."><defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="570" height="150" viewBox="0 0 570 150" role="img" aria-label="CVE Triage: labels security advisories with DistilBERT and TF-IDF. ORBYX ML 2.0, 3rd."><defs>
   <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse">
     <circle cx="3.5" cy="3.5" r="1.4" fill="#0b0b0d" opacity=".28"/></pattern>
   <pattern id="wdots" width="7" height="7" patternUnits="userSpaceOnUse">

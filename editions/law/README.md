@@ -2,22 +2,22 @@
 
 <img src="../../assets/law/intro.svg" alt="Asser Saadaoui. Trafalgar, tech aficionado, CS engineer to be, cuz why not?" width="100%">
 
-<img src="../../assets/law/record.svg" alt="Crew: OSSEC chairman, CPS treasurer, IEEE expert member, team supernova. Honours: Go Data Science 5.0 2nd of 350, ORBYX ML Challenge 2.0 3rd, TSYP 14 Track 2 3rd." width="100%">
+<img src="../../assets/law/record.svg" alt="Crew: chairman of OSSEC (Open Source Software ENSI Club), CPS treasurer, IEEE expert member, team supernova. Honours: Go Data Science 5.0 2nd of 350, ORBYX ML Challenge 2.0 3rd, TSYP 14 Track 2 3rd." width="100%">
 
-<p align="center"><img src="../../assets/law/kit.svg" alt="Tools: Python, PyTorch, Hugging Face, scikit-learn, pandas, NumPy, C/C++, JavaScript, React, Node.js, Flask, Linux." width="740"></p>
+<img src="../../assets/law/kit.svg" alt="Tools: Python, PyTorch, Hugging Face, scikit-learn, pandas, NumPy, C/C++, JavaScript, React, Node.js, Flask, Linux." width="100%">
 
-<p align="center"><img src="../../assets/law/sign.svg" alt="Missions log" width="385"></p>
+<p align="center"><img src="../../assets/law/sign.svg" alt="Operations log" width="64%"></p>
 
-<p align="center"><a href="https://github.com/Asser-Saadaoui/GROUND-TRUTH-UNDER-ATTACK-"><img src="../../assets/law/card-0.svg" alt="HawkEye: four-layer defence against forged readings in weather sensors. TSYP 14, 3rd." width="365"></a> <a href="https://github.com/Asser-Saadaoui/Go-Data-Science-2nd-Place-Solution"><img src="../../assets/law/card-1.svg" alt="ESG Classifier: sorts corporate text into E, S and G with a stacked ensemble. Go Data Science 5.0, 2nd of 350." width="365"></a></p>
+<p align="center"><a href="https://github.com/Asser-Saadaoui/GROUND-TRUTH-UNDER-ATTACK-"><img src="../../assets/law/card-0.svg" alt="HawkEye: four-layer defence against forged readings in weather sensors. TSYP 14, 3rd." width="49%"></a> <a href="https://github.com/Asser-Saadaoui/Go-Data-Science-2nd-Place-Solution"><img src="../../assets/law/card-1.svg" alt="ESG Classifier: sorts corporate text into E, S and G with a stacked ensemble. Go Data Science 5.0, 2nd of 350." width="49%"></a></p>
 
-<p align="center"><a href="https://github.com/Asser-Saadaoui/ORBYX-ML-Challenge-3rd-Place-Solution"><img src="../../assets/law/card-2.svg" alt="CVE Triage: labels security advisories with DistilBERT and TF-IDF. ORBYX ML 2.0, 3rd." width="365"></a> <a href="https://github.com/Asser-Saadaoui/ossec-website"><img src="../../assets/law/card-3.svg" alt="OSSEC: website of the open source club at ENSI." width="365"></a></p>
+<p align="center"><a href="https://github.com/Asser-Saadaoui/ORBYX-ML-Challenge-3rd-Place-Solution"><img src="../../assets/law/card-2.svg" alt="CVE Triage: labels security advisories with DistilBERT and TF-IDF. ORBYX ML 2.0, 3rd." width="49%"></a> <a href="https://github.com/Asser-Saadaoui/ossec-website"><img src="../../assets/law/card-3.svg" alt="OSSEC: website of the Open Source Software ENSI Club, built with React, Vite and Tailwind." width="49%"></a></p>
 
-<p align="center"><a href="https://github.com/Asser-Saadaoui/Tunihack-website"><img src="../../assets/law/card-4.svg" alt="TuniHack: website of the hackathon run by OSSEC." width="365"></a></p>
+<p align="center"><a href="https://github.com/Asser-Saadaoui/Tunihack-website"><img src="../../assets/law/card-4.svg" alt="TuniHack: website of the hackathon run by OSSEC." width="49%"></a> <a href="https://github.com/Asser-Saadaoui/Write-ups_capture_the_cup"><img src="../../assets/law/card-5.svg" alt="Capture The Cup: forensics challenges written for OSSEC's CTF, with write-ups." width="49%"></a></p>
 
-<p align="center"><a href="https://github.com/Asser-Saadaoui?tab=repositories"><img src="../../assets/law/nav-0.svg" alt="Repos" width="115"></a> <a href="https://github.com/Asser-Saadaoui/Write-ups_capture_the_cup"><img src="../../assets/law/nav-1.svg" alt="Write-ups" width="115"></a></p>
+<p align="center"><a href="https://github.com/Asser-Saadaoui?tab=repositories"><img src="../../assets/law/nav-0.svg" alt="Repos" width="115"></a> <a href="https://github.com/O-S-S-E-C"><img src="../../assets/law/nav-1.svg" alt="Ossec" width="115"></a></p>
 
-<p align="center"><a href="https://github.com/Asser-Saadaoui"><img src="https://komarev.com/ghpvc/?username=Asser-Saadaoui&amp;style=flat-square&amp;color=d7263d&amp;label=PROFILE+VIEWS" alt="Profile views"></a> &nbsp; <a href="https://github.com/Asser-Saadaoui?tab=followers"><img src="https://img.shields.io/github/followers/Asser-Saadaoui?style=flat-square&amp;label=FOLLOWERS&amp;color=d7263d&amp;labelColor=0b0b0d" alt="GitHub followers"></a></p>
+<p align="center"><a href="https://github.com/Asser-Saadaoui"><img src="https://komarev.com/ghpvc/?username=Asser-Saadaoui&amp;style=flat-square&amp;color=f5c518&amp;label=PROFILE+VIEWS" alt="Profile views"></a> &nbsp; <a href="https://github.com/Asser-Saadaoui?tab=followers"><img src="https://img.shields.io/github/followers/Asser-Saadaoui?style=flat-square&amp;label=FOLLOWERS&amp;color=f5c518&amp;labelColor=0b0b0d" alt="GitHub followers"></a></p>
 
 <hr>
 
-<p align="center"><a href="../../README.md">Switching</a> &nbsp;·&nbsp; <a href="../../editions/law/README.md">Law edition</a> &nbsp;·&nbsp; <a href="../../editions/spider-man/README.md">Spider-Man edition</a></p>
+<p align="center"><sub><a href="../../README.md">Switching</a> &nbsp;·&nbsp; <a href="../../editions/law/README.md">Law edition</a> &nbsp;·&nbsp; <a href="../../editions/spider-man/README.md">Spider-Man edition</a></sub></p>
