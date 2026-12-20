@@ -557,14 +557,185 @@ def nav(i, fill, fg, stroke):
     return W, H, b
 
 
+# ---------- 3D contribution graph ----------
+# Idea from the "3D Contribution Tower" in beydemirfurkan/awesome-github-profile (MIT),
+# which uses yoshi389111/github-profile-3d-contrib. This is a fresh drawing, themed and
+# kept inside the switching image so it flips with everything else.
+def contributions(user="Asser-Saadaoui"):
+    import json, subprocess, urllib.request
+    q = ('query{user(login:"%s"){contributionsCollection{contributionCalendar{totalContributions '
+         'weeks{contributionDays{date contributionCount weekday}}}}}}' % user)
+    cache = os.path.join(OUT, "contrib.json")
+    data = None
+    try:
+        tok = os.environ.get("GITHUB_TOKEN")
+        if tok:
+            req = urllib.request.Request("https://api.github.com/graphql", json.dumps({"query": q}).encode(),
+                                         {"Authorization": f"bearer {tok}", "User-Agent": "profile-generator"})
+            data = json.load(urllib.request.urlopen(req, timeout=30))
+        else:
+            data = json.loads(subprocess.run(["gh", "api", "graphql", "-f", f"query={q}"],
+                                             capture_output=True, text=True, timeout=60, check=True).stdout)
+        cal = data["data"]["user"]["contributionsCollection"]["contributionCalendar"]
+        json.dump(cal, open(cache, "w"))
+    except Exception as e:  # offline or no token: reuse the last fetch
+        print("contributions: using cache,", type(e).__name__)
+        cal = json.load(open(cache))
+    weeks = [[(d["date"], d["contributionCount"]) for d in w["contributionDays"]] for w in cal["weeks"]]
+    counts = [c for w in weeks for _, c in w]
+    best = run = 0
+    for c in counts:
+        run = run + 1 if c else 0
+        best = max(best, run)
+    return dict(weeks=weeks, total=cal["totalContributions"], peak=max(counts), streak=best,
+                active=sum(1 for c in counts if c))
+
+
+CONTRIB = None
+GW, GD = (11.4, -3.6), (6.6, 5.0)   # screen step for one week / one weekday
+
+
+def iso(ox, oy, w, d, z=0):
+    return ox + w * GW[0] + d * GD[0], oy + w * GW[1] + d * GD[1] - z
+
+
+def level(c):
+    return 0 if c == 0 else 1 if c <= 2 else 2 if c <= 6 else 3 if c <= 14 else 4
+
+
+def towers(ox, oy, k, palette, windows=None, flat=2.0):
+    """Isometric boxes, far to near. palette[level] = (top, left, front)."""
+    peak = CONTRIB["peak"]
+    out, peak_top = [], None
+    for w in range(len(CONTRIB["weeks"]) - 1, -1, -1):
+        for d, (date, c) in enumerate(CONTRIB["weeks"][w]):
+            lv = level(c)
+            h = flat if c == 0 else 6 + 88 * math.sqrt(c / peak)
+            top, left, front = palette[lv]
+            g = .9
+            A, B = iso(ox, oy, w, d), iso(ox, oy, w + g, d)
+            C, D = iso(ox, oy, w + g, d + g), iso(ox, oy, w, d + g)
+            up = lambda P: (P[0], P[1] - h)
+            pts = lambda *Ps: " ".join(f"{x:.1f},{y:.1f}" for x, y in Ps)
+            out.append(f'<polygon points="{pts(A, D, up(D), up(A))}" fill="{left}"/>')
+            out.append(f'<polygon points="{pts(D, C, up(C), up(D))}" fill="{front}"/>')
+            out.append(f'<polygon points="{pts(up(A), up(B), up(C), up(D))}" fill="{top}"/>')
+            if windows and h > 16:
+                out.append(windows(D, C, h, w * 7 + d))
+            if c == peak and peak_top is None:
+                peak_top = ((A[0] + C[0]) / 2, (A[1] + C[1]) / 2 - h)
+    return "".join(out), peak_top
+
+
+def contrib_stats(x, y, label_col, value_col, k):
+    items = [("TOTAL", str(CONTRIB["total"])), ("PEAK DAY", str(CONTRIB["peak"])),
+             ("ACTIVE DAYS", str(CONTRIB["active"])), ("BEST STREAK", f'{CONTRIB["streak"]}d')]
+    b = ""
+    for i, (lab, val) in enumerate(items):
+        cx, cy = x + (i % 2) * 130, y + (i // 2) * 64
+        b += f'<text x="{cx}" y="{cy}" font-family="{MONO}" font-size="10.5" letter-spacing="2" fill="{label_col}">{lab}</text>'
+        b += f'<text x="{cx}" y="{cy+34}" font-family="{TITLE}" font-size="32" font-weight="900" fill="{value_col}">{val}</text>'
+    return b
+
+
+def legend(x, y, colors, txt_col):
+    b = f'<text x="{x}" y="{y}" font-family="{MONO}" font-size="10.5" letter-spacing="2" fill="{txt_col}">LESS</text>'
+    for i, c in enumerate(colors):
+        b += f'<rect x="{x+44+i*20}" y="{y-11}" width="14" height="14" fill="{c}" stroke="{INK}" stroke-width="1"/>'
+    return b + f'<text x="{x+52+len(colors)*20}" y="{y}" font-family="{MONO}" font-size="10.5" letter-spacing="2" fill="{txt_col}">MORE</text>'
+
+
+CW, CH = 1000, 380
+OX, OY = 340, 300
+
+
+def contrib_law(k):
+    W, H = CW, CH
+    pal = [("#26262c", "#151518", "#1c1c21"),
+           ("#7a6514", "#4a3d0c", "#5e4e10"), ("#b39012", "#6e590b", "#8c710e"),
+           ("#e3b20f", "#8f700a", "#b48d0c"), (LYEL, "#a3820e", "#cfa412")]
+    b = f'<rect x="4" y="4" width="{W-8}" height="{H-8}" fill="{INK}" stroke="{INK}" stroke-width="4"/>'
+    b += f'<rect x="4" y="4" width="{W-8}" height="{H-8}" fill="url(#crosses)"/>'
+    # ROOM dome over the operating table, with a scan sweeping across it
+    dome = f'<ellipse cx="660" cy="190" rx="335" ry="172"/>'
+    b += (f'<ellipse cx="660" cy="190" rx="335" ry="172" fill="{ROOMB}" fill-opacity=".06" stroke="{ROOMB}" stroke-width="2" '
+          f'stroke-dasharray="7 6"><animate attributeName="stroke-dashoffset" values="0;-26" dur="1.6s" repeatCount="indefinite"/></ellipse>')
+    body, top = towers(OX, OY, k, pal)
+    b += body
+    b += (f'<clipPath id="{k}dome">{dome}</clipPath><g clip-path="url(#{k}dome)">'
+          f'<rect x="300" y="0" width="34" height="{H}" fill="{ROOMB}" opacity=".16"><animate attributeName="x" '
+          f'values="300;1000;1000" keyTimes="0;.6;1" dur="6s" repeatCount="indefinite"/></rect></g>')
+    if top:
+        b += (f'<line x1="{top[0]:.1f}" y1="{top[1]-4:.1f}" x2="{top[0]:.1f}" y2="{top[1]-30:.1f}" stroke="{ROOMB}" stroke-width="1.5" stroke-dasharray="3 3"/>'
+              + heart(round(top[0], 1), round(top[1] - 44, 1), 11, RED, stroke=INK))
+    # left column
+    b += f'<rect x="4" y="4" width="300" height="46" fill="{LYEL}"/>'
+    b += f'<text x="22" y="37" font-family="{TITLE}" font-size="24" font-weight="900" fill="{INK}" letter-spacing="2">OPERATING TABLE</text>'
+    b += f'<text x="24" y="80" font-family="{MONO}" font-size="11" letter-spacing="2" fill="{PAPER}" opacity=".8">ROOM · 12 MONTHS OF COMMITS</text>'
+    b += ecg(24, 104, 250, LYEL, amp=.4, sw=2)
+    b += contrib_stats(24, 150, ROOMB, PAPER, k)
+    b += legend(24, 330, [p[0] for p in pal], PAPER)
+    b += f'<text x="24" y="{H-20}" font-family="{MONO}" font-size="10" letter-spacing="2" fill="{LYEL}" opacity=".8">MES · BUSIEST DAY KEEPS BEATING</text>'
+    b += f'<rect x="2" y="2" width="{W-4}" height="{H-4}" fill="none" stroke="{INK}" stroke-width="4"/>'
+    return W, H, b
+
+
+def contrib_spider(k):
+    W, H = CW, CH
+    pal = [("#1b2550", "#0c1330", "#121a3e"),
+           ("#2e3f86", "#141f52", "#1d2a68"), ("#3d55b3", "#1a2a6c", "#24378c"),
+           ("#6b2a4f", "#2c1030", "#43183c"), (RED, "#7a1020", "#a3172a")]
+
+    def windows(D, C, h, n):
+        out = ""
+        for j, z in enumerate(range(8, int(h) - 4, 9)):
+            seed = (n * 31 + j * 17) % 7
+            if seed > 3:
+                continue
+            u0, u1 = .25, .7
+            P = lambda u, zz: (D[0] + u * (C[0] - D[0]), D[1] + u * (C[1] - D[1]) - zz)
+            pts = " ".join(f"{x:.1f},{y:.1f}" for x, y in (P(u0, z), P(u1, z), P(u1, z + 4), P(u0, z + 4)))
+            blink = (f'<animate attributeName="opacity" values="1;.2;1" dur="{3+seed}s" begin="{seed*.7:.1f}s" repeatCount="indefinite"/>'
+                     if seed == 0 else "")
+            out += f'<polygon points="{pts}" fill="{GOLD}">{blink}</polygon>'
+        return out
+
+    b = f'<rect x="4" y="4" width="{W-8}" height="{H-8}" fill="{NAVY}"/><rect x="4" y="4" width="{W-8}" height="{H-8}" fill="url(#wdots)"/>'
+    b += f'<circle cx="905" cy="70" r="34" fill="{PAPER}" opacity=".9"/><circle cx="917" cy="62" r="30" fill="{NAVY}" opacity=".35"/>'
+    b += web(W - 4, 4, 230, spokes=7, rings=6, a0=90, a1=180, color=PAPER, sw=1.1, op=.3)
+    body, top = towers(OX, OY, k, pal, windows=windows)
+    b += body
+    if top:  # Spidey swings over the busiest day
+        ax, ay = top[0] + 120, 4
+        b += (f'<g><line x1="{ax:.1f}" y1="{ay}" x2="{top[0]:.1f}" y2="{top[1]-40:.1f}" stroke="{PAPER}" stroke-width="1.5"/>'
+              f'{spider(round(top[0], 1), round(top[1] - 30, 1), 1.1, color=RED)}'
+              f'<animateTransform attributeName="transform" type="rotate" values="-10 {ax:.1f} {ay};8 {ax:.1f} {ay};-10 {ax:.1f} {ay}" '
+              f'dur="3.4s" repeatCount="indefinite"/></g>')
+    b += f'<rect x="4" y="4" width="300" height="46" fill="{RED}"/>'
+    b += f'<text x="22" y="37" font-family="{TITLE}" font-size="24" font-weight="900" fill="{PAPER}" letter-spacing="2">NIGHT PATROL</text>'
+    b += (f'<g><rect x="22" y="64" width="250" height="28" fill="{GOLD}" stroke="{INK}" stroke-width="2"/>'
+          f'<text x="32" y="83" font-family="{TITLE}" font-size="14" font-weight="900" fill="{INK}" letter-spacing="1">MEANWHILE, ON GITHUB...</text></g>')
+    b += contrib_stats(24, 150, GOLD, PAPER, k)
+    b += legend(24, 330, [p[0] for p in pal], PAPER)
+    b += f'<text x="24" y="{H-20}" font-family="{MONO}" font-size="10" letter-spacing="2" fill="{PAPER}" opacity=".7">ONE TOWER PER DAY</text>'
+    b += f'<rect x="2" y="2" width="{W-4}" height="{H-4}" fill="none" stroke="{INK}" stroke-width="4"/>'
+    return W, H, b
+
+
+CONTRIB = contributions()
+
+
 # ---------- write ----------
 CREW_ALT = ("Crew: chairman of OSSEC (Open Source Software ENSI Club), CPS treasurer, IEEE expert member, team supernova. "
             "Honours: Go Data Science 5.0 2nd of 350, ORBYX ML Challenge 2.0 3rd, TSYP 14 Track 2 3rd.")
+CONTRIB_ALT = (f"Contributions in the last 12 months, drawn as a 3D grid: {CONTRIB['total']} in total, "
+               f"{CONTRIB['active']} active days, busiest day {CONTRIB['peak']}, best streak {CONTRIB['streak']} days.")
 KIT_ALT = "Tools: Python, PyTorch, Hugging Face, scikit-learn, pandas, NumPy, C/C++, JavaScript, React, Node.js, Flask, Linux."
 ASSETS = [("header", header_law, header_spider, "Header: Trafalgar Law manga panel, switching with a Spider-Man web over a city at night."),
           ("intro", intro_law, intro_spider, "Asser Saadaoui. " + INTRO),
           ("record", record_law, record_spider, CREW_ALT),
           ("kit", kit_law, kit_spider, KIT_ALT),
+          ("contrib", contrib_law, contrib_spider, CONTRIB_ALT),
           ("sign", sign_law, sign_spider, "Operations log")]
 for i in range(len(CARDS)):
     ASSETS.append((f"card-{i}", lambda k, i=i: card_law(k, i), lambda k, i=i: card_spider(k, i), ""))
@@ -574,9 +745,9 @@ for i in range(len(NAVS)):
 # One image for the switching part: every piece shares a single animation clock,
 # so Law and Spider-Man always flip together (separate <img>s drift apart).
 LAYOUT = [("header", 0, 0, 1), ("intro", 0, 369, 1), ("record", 0, 655, 1), ("kit", 0, 981, 1),
-          ("sign", 180, 1361, 1)]
-PROFILE_H = 1361 + 76
-PROFILE_ALT = ("Asser Saadaoui. " + INTRO + " " + CREW_ALT + " " + KIT_ALT +
+          ("contrib", 0, 1357, 1), ("sign", 180, 1773, 1)]
+PROFILE_H = 1773 + 76
+PROFILE_ALT = ("Asser Saadaoui. " + INTRO + " " + CREW_ALT + " " + KIT_ALT + " " + CONTRIB_ALT +
                " Switches between a Trafalgar Law and a Spider-Man theme.")
 
 for d in ("law", "spider", "cross"):
@@ -659,6 +830,8 @@ for theme, d, color in (("law", "law", "f5c518"), ("spider", "spider-man", "d726
 <img src="{v(f'{a}/record.svg')}" alt="{esc(CREW_ALT)}" width="100%">
 
 <img src="{v(f'{a}/kit.svg')}" alt="{esc(KIT_ALT)}" width="100%">
+
+<img src="{v(f'{a}/contrib.svg')}" alt="{esc(CONTRIB_ALT)}" width="100%">
 
 <p align="center"><img src="{v(f'{a}/sign.svg')}" alt="Operations log" width="64%"></p>
 

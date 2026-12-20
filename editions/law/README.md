@@ -6,6 +6,8 @@
 
 <img src="../../assets/law/kit.svg?v=e099bbcc" alt="Tools: Python, PyTorch, Hugging Face, scikit-learn, pandas, NumPy, C/C++, JavaScript, React, Node.js, Flask, Linux." width="100%">
 
+<img src="../../assets/law/contrib.svg?v=df5f03bd" alt="Contributions in the last 12 months, drawn as a 3D grid: 426 in total, 85 active days, busiest day 33, best streak 12 days." width="100%">
+
 <p align="center"><img src="../../assets/law/sign.svg?v=153083bc" alt="Operations log" width="64%"></p>
 
 <p align="center"><a href="https://github.com/Asser-Saadaoui/GROUND-TRUTH-UNDER-ATTACK-"><img src="../../assets/law/card-0.svg?v=a92cb34a" alt="HawkEye: four-layer defence against forged readings in weather sensors. TSYP 14, 3rd." width="49%"></a> <a href="https://github.com/Asser-Saadaoui/Go-Data-Science-2nd-Place-Solution"><img src="../../assets/law/card-1.svg?v=275296fc" alt="ESG Classifier: sorts corporate text into E, S and G with a stacked ensemble. Go Data Science 5.0, 2nd of 350." width="49%"></a></p>
