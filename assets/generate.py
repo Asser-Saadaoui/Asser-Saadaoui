@@ -604,18 +604,26 @@ ROOT = os.path.dirname(os.path.abspath(OUT))
 GH = "https://github.com/Asser-Saadaoui/"
 
 
+def v(src):
+    """Image URL plus a fingerprint of its content: GitHub's image cache keys on the URL,
+    so a changed file gets a new URL and can never be served stale."""
+    import hashlib, re
+    path = os.path.normpath(os.path.join(ROOT, re.sub(r"^(\.\./)+", "", src)))
+    return f"{src}?v={hashlib.sha1(open(path, 'rb').read()).hexdigest()[:8]}"
+
+
 def cards_html(src):
     rows = []
     for r in range(0, len(CARDS), 2):
         rows.append('<p align="center">' + " ".join(
-            f'<a href="{GH}{CARDS[i][0]}"><img src="{src}/card-{i}.svg" alt="{esc(CARDS[i][4])}" width="49%"></a>'
+            f'<a href="{GH}{CARDS[i][0]}"><img src="{v(f'{src}/card-{i}.svg')}" alt="{esc(CARDS[i][4])}" width="49%"></a>'
             for i in range(r, min(r + 2, len(CARDS)))) + "</p>")
     return "\n\n".join(rows)
 
 
 def navs_html(src):
     return '<p align="center">' + " ".join(
-        f'<a href="{url}"><img src="{src}/nav-{i}.svg" alt="{lab.title()}" width="115"></a>' for i, (lab, url) in enumerate(NAVS)) + "</p>"
+        f'<a href="{url}"><img src="{v(f'{src}/nav-{i}.svg')}" alt="{lab.title()}" width="115"></a>' for i, (lab, url) in enumerate(NAVS)) + "</p>"
 
 
 def badges(color):
@@ -628,7 +636,7 @@ def footer(up):
             f' &nbsp;·&nbsp; <a href="{up}editions/spider-man/README.md">Spider-Man edition</a></sub></p>')
 
 
-main = f"""<img src="assets/profile.svg" alt="{esc(PROFILE_ALT)}" width="100%">
+main = f"""<img src="{v('assets/profile.svg')}" alt="{esc(PROFILE_ALT)}" width="100%">
 
 {cards_html("assets/cross")}
 
@@ -644,15 +652,15 @@ open(f"{ROOT}/README.md", "w").write(main)
 
 for theme, d, color in (("law", "law", "f5c518"), ("spider", "spider-man", "d7263d")):
     a = f"../../assets/{theme}"
-    page = f"""<img src="{a}/header.svg" alt="{'Trafalgar Law, manga panel.' if theme == 'law' else 'Spider-Man web over a city at night.'}" width="100%">
+    page = f"""<img src="{v(f'{a}/header.svg')}" alt="{'Trafalgar Law, manga panel.' if theme == 'law' else 'Spider-Man web over a city at night.'}" width="100%">
 
-<img src="{a}/intro.svg" alt="Asser Saadaoui. {esc(INTRO)}" width="100%">
+<img src="{v(f'{a}/intro.svg')}" alt="Asser Saadaoui. {esc(INTRO)}" width="100%">
 
-<img src="{a}/record.svg" alt="{esc(CREW_ALT)}" width="100%">
+<img src="{v(f'{a}/record.svg')}" alt="{esc(CREW_ALT)}" width="100%">
 
-<img src="{a}/kit.svg" alt="{esc(KIT_ALT)}" width="100%">
+<img src="{v(f'{a}/kit.svg')}" alt="{esc(KIT_ALT)}" width="100%">
 
-<p align="center"><img src="{a}/sign.svg" alt="Operations log" width="64%"></p>
+<p align="center"><img src="{v(f'{a}/sign.svg')}" alt="Operations log" width="64%"></p>
 
 {cards_html(a)}
 

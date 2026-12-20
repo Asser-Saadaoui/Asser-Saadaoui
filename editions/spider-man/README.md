@@ -1,20 +1,20 @@
-<img src="../../assets/spider/header.svg" alt="Spider-Man web over a city at night." width="100%">
+<img src="../../assets/spider/header.svg?v=45ef495b" alt="Spider-Man web over a city at night." width="100%">
 
-<img src="../../assets/spider/intro.svg" alt="Asser Saadaoui. Trafalgar, tech aficionado, CS engineer to be, cuz why not?" width="100%">
+<img src="../../assets/spider/intro.svg?v=b85baca4" alt="Asser Saadaoui. Trafalgar, tech aficionado, CS engineer to be, cuz why not?" width="100%">
 
-<img src="../../assets/spider/record.svg" alt="Crew: chairman of OSSEC (Open Source Software ENSI Club), CPS treasurer, IEEE expert member, team supernova. Honours: Go Data Science 5.0 2nd of 350, ORBYX ML Challenge 2.0 3rd, TSYP 14 Track 2 3rd." width="100%">
+<img src="../../assets/spider/record.svg?v=909d0cb2" alt="Crew: chairman of OSSEC (Open Source Software ENSI Club), CPS treasurer, IEEE expert member, team supernova. Honours: Go Data Science 5.0 2nd of 350, ORBYX ML Challenge 2.0 3rd, TSYP 14 Track 2 3rd." width="100%">
 
-<img src="../../assets/spider/kit.svg" alt="Tools: Python, PyTorch, Hugging Face, scikit-learn, pandas, NumPy, C/C++, JavaScript, React, Node.js, Flask, Linux." width="100%">
+<img src="../../assets/spider/kit.svg?v=ff249e9f" alt="Tools: Python, PyTorch, Hugging Face, scikit-learn, pandas, NumPy, C/C++, JavaScript, React, Node.js, Flask, Linux." width="100%">
 
-<p align="center"><img src="../../assets/spider/sign.svg" alt="Operations log" width="64%"></p>
+<p align="center"><img src="../../assets/spider/sign.svg?v=f92f1caa" alt="Operations log" width="64%"></p>
 
-<p align="center"><a href="https://github.com/Asser-Saadaoui/GROUND-TRUTH-UNDER-ATTACK-"><img src="../../assets/spider/card-0.svg" alt="HawkEye: four-layer defence against forged readings in weather sensors. TSYP 14, 3rd." width="49%"></a> <a href="https://github.com/Asser-Saadaoui/Go-Data-Science-2nd-Place-Solution"><img src="../../assets/spider/card-1.svg" alt="ESG Classifier: sorts corporate text into E, S and G with a stacked ensemble. Go Data Science 5.0, 2nd of 350." width="49%"></a></p>
+<p align="center"><a href="https://github.com/Asser-Saadaoui/GROUND-TRUTH-UNDER-ATTACK-"><img src="../../assets/spider/card-0.svg?v=60b302c2" alt="HawkEye: four-layer defence against forged readings in weather sensors. TSYP 14, 3rd." width="49%"></a> <a href="https://github.com/Asser-Saadaoui/Go-Data-Science-2nd-Place-Solution"><img src="../../assets/spider/card-1.svg?v=5a615e1b" alt="ESG Classifier: sorts corporate text into E, S and G with a stacked ensemble. Go Data Science 5.0, 2nd of 350." width="49%"></a></p>
 
-<p align="center"><a href="https://github.com/Asser-Saadaoui/ORBYX-ML-Challenge-3rd-Place-Solution"><img src="../../assets/spider/card-2.svg" alt="CVE Triage: labels security advisories with DistilBERT and TF-IDF. ORBYX ML 2.0, 3rd." width="49%"></a> <a href="https://github.com/Asser-Saadaoui/ossec-website"><img src="../../assets/spider/card-3.svg" alt="OSSEC: website of the Open Source Software ENSI Club, built with React, Vite and Tailwind." width="49%"></a></p>
+<p align="center"><a href="https://github.com/Asser-Saadaoui/ORBYX-ML-Challenge-3rd-Place-Solution"><img src="../../assets/spider/card-2.svg?v=5d55f693" alt="CVE Triage: labels security advisories with DistilBERT and TF-IDF. ORBYX ML 2.0, 3rd." width="49%"></a> <a href="https://github.com/Asser-Saadaoui/ossec-website"><img src="../../assets/spider/card-3.svg?v=95042aa1" alt="OSSEC: website of the Open Source Software ENSI Club, built with React, Vite and Tailwind." width="49%"></a></p>
 
-<p align="center"><a href="https://github.com/Asser-Saadaoui/Tunihack-website"><img src="../../assets/spider/card-4.svg" alt="TuniHack: website of the hackathon run by OSSEC." width="49%"></a> <a href="https://github.com/Asser-Saadaoui/Write-ups_capture_the_cup"><img src="../../assets/spider/card-5.svg" alt="Capture The Cup: forensics challenges written for OSSEC's CTF, with write-ups." width="49%"></a></p>
+<p align="center"><a href="https://github.com/Asser-Saadaoui/Tunihack-website"><img src="../../assets/spider/card-4.svg?v=ac776133" alt="TuniHack: website of the hackathon run by OSSEC." width="49%"></a> <a href="https://github.com/Asser-Saadaoui/Write-ups_capture_the_cup"><img src="../../assets/spider/card-5.svg?v=ac813362" alt="Capture The Cup: forensics challenges written for OSSEC's CTF, with write-ups." width="49%"></a></p>
 
-<p align="center"><a href="https://github.com/Asser-Saadaoui?tab=repositories"><img src="../../assets/spider/nav-0.svg" alt="Repos" width="115"></a> <a href="https://github.com/O-S-S-E-C"><img src="../../assets/spider/nav-1.svg" alt="Ossec" width="115"></a></p>
+<p align="center"><a href="https://github.com/Asser-Saadaoui?tab=repositories"><img src="../../assets/spider/nav-0.svg?v=78cfdae2" alt="Repos" width="115"></a> <a href="https://github.com/O-S-S-E-C"><img src="../../assets/spider/nav-1.svg?v=6107b0ec" alt="Ossec" width="115"></a></p>
 
 <p align="center"><a href="https://github.com/Asser-Saadaoui"><img src="https://komarev.com/ghpvc/?username=Asser-Saadaoui&amp;style=flat-square&amp;color=d7263d&amp;label=PROFILE+VIEWS" alt="Profile views"></a> &nbsp; <a href="https://github.com/Asser-Saadaoui?tab=followers"><img src="https://img.shields.io/github/followers/Asser-Saadaoui?style=flat-square&amp;label=FOLLOWERS&amp;color=d7263d&amp;labelColor=0b0b0d" alt="GitHub followers"></a></p>
 
