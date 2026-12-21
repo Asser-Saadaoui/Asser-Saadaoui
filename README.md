@@ -20,8 +20,14 @@ CS engineering student at ENSI, Tunisia. I compete in machine learning and write
 - **Theme setter** for [TuniHack 12.0](https://github.com/O-S-S-E-C/Tunihack-website)
 - **Treasurer** of CPS, **expert member** at IEEE, competing with **team supernova**
 
-### Tools
+### Skills and tools
 
-Python · PyTorch · Hugging Face · scikit-learn · pandas · React · Node.js · C · Linux
+**Machine learning** · NLP, anomaly detection, feature engineering, stacking ensembles<br>`Python` `PyTorch` `Hugging Face` `scikit-learn` `LightGBM` `XGBoost` `CatBoost` `Optuna` `pandas` `NumPy`
+
+**Security** · digital forensics, steganography, reverse engineering, CTF design<br>`Volatility` `Wireshark` `Binwalk` `ExifTool` `YARA`
+
+**Web** · front end, REST APIs, databases<br>`React` `TypeScript` `Tailwind` `Node.js` `FastAPI` `Flask` `PHP` `MongoDB` `SQL`
+
+**Systems** · multithreading, compilers, containers<br>`C` `C++` `Java` `Bash` `Linux` `Docker` `Git`
 
 <sub>Manga editions of this page: <a href="editions/law/README.md">Law</a> · <a href="editions/spider-man/README.md">Spider-Man</a></sub>
