@@ -3,15 +3,12 @@
   <img src="assets/hero-light.svg" width="100%" alt="Asser Saadaoui. AI, security, open source. Next to the name, Trafalgar Law from One Piece says: tech aficionado, CS engineer to be, cuz why not?">
 </picture></p>
 
-CS engineering student at ENSI, Tunisia, learning a bit of everything in software. Most of my time goes to machine learning competitions, writing forensics challenges for CTFs, and running an open source club. I like to understand a thing step by step, then write it down.
-
 ### Setup
 
 - **OS** · Arch Linux with [Omarchy](https://omarchy.org) and Hyprland, Kanagawa theme
 - **Terminal** · foot with fish
 - **Editor** · VS Code, with Claude Code next to it
-- **Notes** · Obsidian, one vault for everything
-- **Laptop** · ASUS ExpertBook
+- **Second brain** · Obsidian
 
 ### Podiums
 
