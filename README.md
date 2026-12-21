@@ -27,10 +27,18 @@
 
 ### Skills and tools
 
-**Machine learning** · NLP, anomaly detection, feature engineering, stacking ensembles<br>`Python` `PyTorch` `Hugging Face` `scikit-learn` `LightGBM` `XGBoost` `CatBoost` `Optuna` `pandas` `NumPy`
+**Machine learning** · feature engineering, class imbalance, leak-free cross-validation, adversarial validation, hyperparameter tuning, stacking and blending, probability calibration<br>`Python` `PyTorch` `scikit-learn` `LightGBM` `XGBoost` `CatBoost` `Optuna` `pandas` `NumPy` `SciPy` `Matplotlib`
 
-**Security** · digital forensics, steganography, reverse engineering, CTF design<br>`Volatility` `Wireshark` `Binwalk` `ExifTool` `YARA`
+**NLP** · transformer fine-tuning, multi-label text classification, TF-IDF<br>`Hugging Face` `DistilBERT`
 
-**Web** · front end, REST APIs, databases<br>`React` `TypeScript` `Tailwind` `Node.js` `FastAPI` `Flask` `PHP` `MongoDB` `SQL`
+**Time series and anomaly detection** · sensor data, signal processing, spatial features and kriging, empirical p-values, false-data injection detection<br>`WegenerNet` `GeoSphere` `Isolation Forest`
 
-**Systems** · multithreading, compilers, containers<br>`C` `C++` `Java` `Bash` `Linux` `Docker` `Git`
+**Applied cryptography** · digital signatures, hash chains, tamper-evident audit logs, mutual TLS, key rotation and revocation, replay protection<br>`Ed25519` `AES` `SHA-256` `MQTT`
+
+**Security** · digital forensics, memory forensics, steganography, reverse engineering, malware sandboxing, attack simulation, CTF design<br>`Volatility` `Wireshark` `Binwalk` `ExifTool` `YARA` `Sysmon` `VirtualBox`
+
+**Web** · front end, REST APIs, live dashboards, databases<br>`React` `TypeScript` `Tailwind` `Node.js` `FastAPI` `Flask` `PHP` `MongoDB` `SQL`
+
+**Computer vision** · hand tracking, real-time video filters<br>`OpenCV` `MediaPipe`
+
+**Systems** · multithreading, compilers, containers, automated testing<br>`C` `C++` `Java` `Bash` `Linux` `Docker` `pytest` `Git`
