@@ -31,7 +31,7 @@
 
 **NLP** · transformer fine-tuning, multi-label text classification, TF-IDF<br>`Hugging Face` `DistilBERT`
 
-**Time series and anomaly detection** · sensor data, signal processing, spatial features and kriging, empirical p-values, false-data injection detection<br>`WegenerNet` `GeoSphere` `Isolation Forest`
+**Time series and anomaly detection** · sensor data, signal processing, spatial features and kriging, empirical p-values, false-data injection detection<br>`Isolation Forest`
 
 **Applied cryptography** · digital signatures, hash chains, tamper-evident audit logs, mutual TLS, key rotation and revocation, replay protection<br>`Ed25519` `AES` `SHA-256` `MQTT`
 
