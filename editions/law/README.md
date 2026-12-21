@@ -6,7 +6,7 @@
 
 <img src="../../assets/law/kit.svg?v=b777988a" alt="Tools: Python, PyTorch, Hugging Face, scikit-learn, pandas, NumPy, C/C++, JavaScript, React, Node.js, Flask, Linux." width="100%">
 
-<img src="../../assets/law/contrib.svg?v=50ea7ad0" alt="Contributions in the last 12 months, drawn as a 3D grid: 428 in total, 86 active days, busiest day 33, best streak 12 days." width="100%">
+<img src="../../assets/law/contrib.svg?v=84aeb5d4" alt="Contributions in the last 12 months, drawn as a 3D grid: 446 in total, 86 active days, busiest day 33, best streak 12 days." width="100%">
 
 <p align="center"><img src="../../assets/law/sign.svg?v=7cee1626" alt="Operations log" width="64%"></p>
 
@@ -22,4 +22,4 @@
 
 <hr>
 
-<p align="center"><sub><a href="../../README.md">Switching</a> &nbsp;·&nbsp; <a href="../../editions/law/README.md">Law edition</a> &nbsp;·&nbsp; <a href="../../editions/spider-man/README.md">Spider-Man edition</a></sub></p>
+<p align="center"><sub><a href="../../README.md">Profile</a> &nbsp;·&nbsp; <a href="../../editions/law/README.md">Law edition</a> &nbsp;·&nbsp; <a href="../../editions/spider-man/README.md">Spider-Man edition</a></sub></p>

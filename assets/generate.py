@@ -816,7 +816,7 @@ def badges(color):
 
 
 def footer(up):
-    return (f'<p align="center"><sub><a href="{up}README.md">Switching</a> &nbsp;·&nbsp; <a href="{up}editions/law/README.md">Law edition</a>'
+    return (f'<p align="center"><sub><a href="{up}README.md">Profile</a> &nbsp;·&nbsp; <a href="{up}editions/law/README.md">Law edition</a>'
             f' &nbsp;·&nbsp; <a href="{up}editions/spider-man/README.md">Spider-Man edition</a></sub></p>')
 
 
@@ -833,7 +833,7 @@ Chairman of <a href="https://github.com/O-S-S-E-C">OSSEC</a>, the Open Source So
 
 <p align="center"><img src="https://komarev.com/ghpvc/?username=Asser-Saadaoui&amp;style=flat-square&amp;color=0b0b0d&amp;label=PROFILE+VIEWS" alt="Profile views"></p>
 """
-open(f"{ROOT}/README.md", "w").write(main)
+# The main README.md is hand-written; this script only refreshes the theme editions.
 
 for theme, d, color in (("law", "law", "f5c518"), ("spider", "spider-man", "d7263d")):
     a = f"../../assets/{theme}"
