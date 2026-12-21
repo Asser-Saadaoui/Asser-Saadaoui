@@ -29,5 +29,3 @@ CS engineering student at ENSI, Tunisia. I compete in machine learning and write
 **Web** · front end, REST APIs, databases<br>`React` `TypeScript` `Tailwind` `Node.js` `FastAPI` `Flask` `PHP` `MongoDB` `SQL`
 
 **Systems** · multithreading, compilers, containers<br>`C` `C++` `Java` `Bash` `Linux` `Docker` `Git`
-
-<sub>Manga editions of this page: <a href="editions/law/README.md">Law</a> · <a href="editions/spider-man/README.md">Spider-Man</a></sub>
