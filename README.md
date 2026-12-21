@@ -7,7 +7,7 @@
 
 - **OS** · Arch Linux with [Omarchy](https://omarchy.org) and Hyprland, Kanagawa theme
 - **Terminal** · foot with fish
-- **Editor** · VS Code, with Claude Code next to it
+- **Editor** · VS Code
 - **Second brain** · Obsidian
 
 ### Podiums
