@@ -17,7 +17,7 @@
 | **2nd** of 350 | Go Data Science 5.0 | [ESG Classifier](https://github.com/Asser-Saadaoui/Go-Data-Science-2nd-Place-Solution) sorts corporate text into E, S and G |
 | **3rd** | TSYP 14 | [HawkEye](https://github.com/Asser-Saadaoui/GROUND-TRUTH-UNDER-ATTACK-) catches forged readings in weather sensors |
 | **3rd** | ORBYX ML 2.0 | [CVE Triage](https://github.com/Asser-Saadaoui/ORBYX-ML-Challenge-3rd-Place-Solution) labels security advisories from their text |
-| **3rd** in the first phase | Orange AI Hackathon 2026 | [CX Pulse](https://github.com/Asser-Saadaoui/cx-pulse-orange-hackathon) predicts churn, finds why customers call and scores their experience, built in 24 hours with team hassanitou |
+| **3rd** in the ML tasks | Orange AI Hackathon 2026 | [CX Pulse](https://github.com/Asser-Saadaoui/cx-pulse-orange-hackathon) predicts churn, finds why customers call and scores their experience, built in 24 hours with team hassanitou |
 
 ### Crew
 
